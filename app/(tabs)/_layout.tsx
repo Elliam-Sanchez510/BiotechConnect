@@ -1,45 +1,101 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-import { Platform } from 'react-native';
+import React from "react";
+import { StyleSheet, View } from "react-native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+import Entypo from "@expo/vector-icons/Entypo";
+import Home from "./Home";
+import Games from "./Games";
+import Books from "./Books";
+import Videos from "./Videos";
+import Profile from "./Profile";
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
 
+const Tab = createBottomTabNavigator();
+
+const BottomTabs = () => {
   return (
-    <Tabs
+    <Tab.Navigator
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: "#38845A",
+        tabBarInactiveTintColor: "#6B6B6B",
+        tabBarStyle: styles.tabBarStyle,
+        tabBarShowLabel: false,
         headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarBackground: TabBarBackground,
-        tabBarStyle: Platform.select({
-          ios: {
-            // Use a transparent background on iOS to show the blur effect
-            position: 'absolute',
-          },
-          default: {},
-        }),
+
+        tabBarHideOnKeyboard: true,
       }}>
-      <Tabs.Screen
-        name="index"
+      <Tab.Screen
+        name="Inicio"
+        component={Home}
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color, size }) => (
+            <Entypo name="home" size={size + 6} color={color} />
+          ),
+          tabBarLabel: "Inicio",
         }}
       />
-      <Tabs.Screen
-        name="explore"
+      <Tab.Screen
+        name="Games"
+        component={Games}
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          tabBarIcon: ({ color, size }) => (
+            <Entypo name="book" size={size} color={color} />
+          ),
+          tabBarLabel: "Mis Juegos",
         }}
       />
-    </Tabs>
+      <Tab.Screen
+        name="Libros"
+        component={Books}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Entypo name="book" size={size} color={color} />
+          ),
+          tabBarLabel: "Mis Libros",
+        }}
+      />
+
+
+      <Tab.Screen
+        name="Videos"
+        component={Videos}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Entypo name="bell" size={size} color={color} />
+          ),
+          tabBarLabel: "Notificaciones",
+        }}
+      />
+      <Tab.Screen
+        name="Perfil"
+        component={Profile}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Entypo name="user" size={size} color={color} />
+          ),
+          tabBarLabel: "Perfil",
+        }}
+      />
+    </Tab.Navigator>
   );
-}
+};
+
+export default BottomTabs;
+
+const styles = StyleSheet.create({
+  tabBarStyle: {
+    borderTopWidth: 0,
+    elevation: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowOffset: {
+      width: 0,
+      height: 10,
+    },
+    shadowRadius: 10,
+    paddingBottom: 5,
+    height: 60,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+  },
+});
