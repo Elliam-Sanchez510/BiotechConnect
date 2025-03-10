@@ -9,7 +9,6 @@ import Books from "./Books";
 import Videos from "./Videos";
 import Profile from "./Profile";
 
-
 const Tab = createBottomTabNavigator();
 
 const BottomTabs = () => {
@@ -21,7 +20,6 @@ const BottomTabs = () => {
         tabBarStyle: styles.tabBarStyle,
         tabBarShowLabel: false,
         headerShown: false,
-
         tabBarHideOnKeyboard: true,
       }}>
       <Tab.Screen
@@ -39,7 +37,7 @@ const BottomTabs = () => {
         component={Games}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Entypo name="book" size={size} color={color} />
+            <Entypo name="game-controller" size={size} color={color} />
           ),
           tabBarLabel: "Mis Juegos",
         }}
@@ -54,14 +52,12 @@ const BottomTabs = () => {
           tabBarLabel: "Mis Libros",
         }}
       />
-
-
       <Tab.Screen
         name="Videos"
         component={Videos}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Entypo name="bell" size={size} color={color} />
+            <Entypo name="video" size={size} color={color} />
           ),
           tabBarLabel: "Notificaciones",
         }}
