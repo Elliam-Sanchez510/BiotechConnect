@@ -2,6 +2,10 @@ import GameList from '@/components/games/GameList';
 import React from 'react';
 import { View, Text, StyleSheet, Dimensions } from 'react-native';
 
+interface GamesProps {
+    navigation: any;
+  }
+
 const { width } = Dimensions.get('window');
 
 export function Games() {
