@@ -1,23 +1,25 @@
-import GameList from '@/components/games/GameList';
 import React from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
-
-interface GamesProps {
-    navigation: any;
-  }
+import { View, Text, StyleSheet, Dimensions, ScrollView, TouchableOpacity } from 'react-native';
 
 const { width } = Dimensions.get('window');
 
-export function Games() {
+interface GamesProps {
+    navigation: any;
+}
+
+const Games = ({ navigation }: GamesProps) => {
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Juegos Educativos</Text>
             <Text style={styles.subtitle}>
                 📖 Aprende biología de forma divertida con nuestros juegos diseñados
                 para desafiar tu conocimiento y reforzar conceptos clave.
             </Text>
-            
-            <GameList />
+            <TouchableOpacity
+                onPress={() => navigation.navigate("Juegos")}
+                style={{ backgroundColor: "#2e7d32", padding: 10, borderRadius: 5, marginBottom: 10 }}>
+                <Text>Juegos</Text>
+            </TouchableOpacity>
+
         </View>
     );
 }

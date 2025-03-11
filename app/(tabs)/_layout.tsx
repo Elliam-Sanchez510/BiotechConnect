@@ -4,10 +4,10 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
 import Entypo from "@expo/vector-icons/Entypo";
 import Home from "./Home";
-import Games from "./Games";
 import Books from "./Books";
 import Videos from "./Videos";
 import Profile from "./Profile";
+import Games from "./Games";
 
 const Tab = createBottomTabNavigator();
 
@@ -19,7 +19,8 @@ const BottomTabs = () => {
         tabBarInactiveTintColor: "#6B6B6B",
         tabBarStyle: styles.tabBarStyle,
         tabBarShowLabel: false,
-        headerShown: false,
+        headerShown: true,
+
         tabBarHideOnKeyboard: true,
       }}>
       <Tab.Screen
@@ -59,7 +60,7 @@ const BottomTabs = () => {
           tabBarIcon: ({ color, size }) => (
             <Entypo name="video" size={size} color={color} />
           ),
-          tabBarLabel: "Notificaciones",
+          tabBarLabel: "Videos",
         }}
       />
       <Tab.Screen
