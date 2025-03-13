@@ -7,7 +7,7 @@ interface GamesProps {
     navigation: any;
 }
 
-const Games = ({ navigation }: GamesProps) => {
+const Games = ({ navigation }: GamesProps): JSX.Element => {
     return (
         <View style={styles.container}>
             <Text style={styles.subtitle}>
