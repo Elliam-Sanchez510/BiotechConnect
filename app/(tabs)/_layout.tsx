@@ -34,7 +34,7 @@ const BottomTabs = () => {
         }}
       />
       <Tab.Screen
-        name="Games"
+        name="Juegos"
         component={Games}
         options={{
           tabBarIcon: ({ color, size }) => (
