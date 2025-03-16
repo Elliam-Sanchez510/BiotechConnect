@@ -1,11 +1,9 @@
+import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import React from "react";
-import Home from "../../screens/Home";
 import Games from "../../screens/Games";
-import BottomTabs from "./_layout";
-import Juegos from "../../screens/Juegos";
+import Joinwithadash from "../Joinwithadash";
 
 const Stack = createNativeStackNavigator();
 
@@ -14,13 +12,6 @@ const MainStack = () => {
     <NavigationContainer>
       <Stack.Navigator>
         <Stack.Screen
-          name="Home"
-          component={Home}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
           name="Games"
           component={Games}
           options={{
@@ -28,15 +19,8 @@ const MainStack = () => {
           }}
         />
         <Stack.Screen
-          name="Juegos"
-          component={Juegos}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="Tabs"
-          component={BottomTabs}
+          name="Unir"
+          component={Joinwithadash}
           options={{
             headerShown: false,
           }}
