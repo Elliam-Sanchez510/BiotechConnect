@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 
-const Joinwithadash = (): JSX.Element => {
+const Joinwithadas = (): JSX.Element => {
     return (
         <View style={styles.container}>
             <Text style={styles.text}>Unir con una raya</Text>
@@ -22,4 +22,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export default Joinwithadash;
+export default Joinwithadas;

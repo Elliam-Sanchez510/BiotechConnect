@@ -3,7 +3,8 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import Games from "../../screens/Games";
-import Joinwithadash from "../Joinwithadash";
+import BottomTabs from "./_layout";
+import Joinwithadas from "./Joinwithadas";
 
 const Stack = createNativeStackNavigator();
 
@@ -19,12 +20,20 @@ const MainStack = () => {
           }}
         />
         <Stack.Screen
-          name="Unir"
-          component={Joinwithadash}
+          name="Joinwithadas"
+          component={Joinwithadas}
           options={{
             headerShown: false,
           }}
         />
+        <Stack.Screen
+          name="Tabs"
+          component={BottomTabs}
+          options={{
+            headerShown: false,
+          }}
+        />
+
       </Stack.Navigator>
     </NavigationContainer>
   );

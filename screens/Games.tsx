@@ -21,7 +21,7 @@ const Games = (): JSX.Element => {
                     title="Unir con una raya"
                     description="Relaciona términos biológicos con sus definiciones."
                     icon={<MaterialIcons name="link" size={24} color="#1b5e20" />}
-                    onPress={() => router.push("/Joinwithadash")}
+                    onPress={() => router.push("/Joinwithadas")}
                 />
 
                 <GameCard
