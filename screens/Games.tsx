@@ -1,26 +1,53 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import { useRouter } from "expo-router";
+import { MaterialIcons, FontAwesome5, Ionicons } from '@expo/vector-icons';
+import GameCard from './GameCard';
 
-interface GamesProps {
-    navigation: any;
-}
+const Games = (): JSX.Element => {
+    const router = useRouter();
 
-const Games = ({ navigation }: GamesProps): JSX.Element => {
     return (
         <View style={styles.container}>
             <Text style={styles.subtitle}>
-                📖 Aprende biología de forma divertida con nuestros juegos diseñados
+                Aprende biología de forma divertida con nuestros juegos diseñados
                 para desafiar tu conocimiento y reforzar conceptos clave.
             </Text>
-            <TouchableOpacity
-                onPress={() => navigation.navigate("Juegos")}
-                style={styles.button}
-            >
-                <Text style={styles.buttonText}>Ver lista de Juegos</Text>
-            </TouchableOpacity>
+
+            <Text style={styles.title}>Elige tu reto:</Text>
+
+            <View style={styles.cardContainer}>
+                <GameCard
+                    title="Unir con una raya"
+                    description="Relaciona términos biológicos con sus definiciones."
+                    icon={<MaterialIcons name="link" size={24} color="#1b5e20" />}
+                    onPress={() => router.push("/Joinwithadas")}
+                />
+
+                <GameCard
+                    title="Selección Múltiple"
+                    description="Responde preguntas y pon a prueba tus conocimientos."
+                    icon={<FontAwesome5 name="check-circle" size={24} color="#1b5e20" />}
+                    onPress={() => router.push("/MultipleSelection")}
+                />
+
+                <GameCard
+                    title="Falso o Verdadero"
+                    description="Descubre mitos y verdades sobre la biología."
+                    icon={<Ionicons name="help-circle" size={24} color="#1b5e20" />}
+                    onPress={() => router.push("/TrueOrFalse")}
+                />
+
+                <GameCard
+                    title="Sopa de Letras"
+                    description="Encuentra palabras clave sobre biología en el menor tiempo posible."
+                    icon={<FontAwesome5 name="font" size={24} color="#1b5e20" />}
+                    onPress={() => router.push("/WordSearch")}
+                />
+            </View>
         </View>
     );
-}
+};
 
 const styles = StyleSheet.create({
     container: {
@@ -36,20 +63,25 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         marginBottom: 20,
         fontSize: 16,
+        fontWeight: 'bold',
     },
-    button: {
-        backgroundColor: "#2e7d32",
-        paddingVertical: 10,
-        paddingHorizontal: 20,
-        borderRadius: 5,
+    title: {
+        fontSize: 18,
+        fontWeight: 'bold',
         marginBottom: 10,
-        justifyContent: 'center',
-        alignItems: 'center',
-        maxWidth: '80%',
+        color: '#1b5e20',
     },
-    buttonText: {
-        color: 'white',
-        fontSize: 16,
+    cardContainer: {
+        backgroundColor: '#2e7d32',
+        borderRadius: 15,
+        padding: 20,
+        width: '95%',
+        alignItems: 'center',
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 4,
+        elevation: 6,
     },
 });
 
