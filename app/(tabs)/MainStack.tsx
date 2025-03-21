@@ -26,6 +26,7 @@ const MainStack = () => {
             headerShown: false,
           }}
         />
+       
         <Stack.Screen
           name="Tabs"
           component={BottomTabs}
