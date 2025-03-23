@@ -1,12 +1,31 @@
-import React from 'react'
-import { Text, View } from 'react-native';
+import React, { useState } from "react";
+import { ScrollView, View, StyleSheet } from "react-native";
+import BindInstructions from "@/components/BindInstructions";
+import MatchGame from "@/components/MatchGame";
 
 export function Bind() {
+    const [gameStarted, setGameStarted] = useState(false);
+
+    const startGame = () => {
+        setGameStarted(true);
+    };
+
     return (
-        <View>
-            <Text>Bind</Text>
-        </View>
-    )
+        <ScrollView style={styles.container}>
+            {!gameStarted ? (
+                <BindInstructions onStartGame={startGame} />
+            ) : (
+                <MatchGame />
+            )}
+        </ScrollView>
+    );
 }
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        padding: 10,
+    },
+});
 
 export default Bind;
