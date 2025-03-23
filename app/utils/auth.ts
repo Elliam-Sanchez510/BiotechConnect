@@ -1,23 +1,33 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Función para registrar un usuario
-export const registerUser = async (username: string, password: string) => {
+export const registerUser = async (
+  completeName: string,
+  usernameOrEmail: string,
+  password: string
+) => {
   try {
     const users = await AsyncStorage.getItem("users");
     const parsedUsers = users ? JSON.parse(users) : [];
 
     const userExists = parsedUsers.some(
-      (user: any) => user.username === username
+      (user: any) => user.username === usernameOrEmail
     );
+
     if (userExists) {
       return { success: false, message: "El usuario ya existe" };
     }
 
-    const newUser = { username, password };
-    parsedUsers.push(newUser);
+    const newUser = {
+      completeName,
+      username: usernameOrEmail,
+      password,
+    };
 
-    await AsyncStorage.setItem("users", JSON.stringify(parsedUsers));
-    return { success: true, message: "Usuario registrado exitosamente" };
+    const updatedUsers = [...parsedUsers, newUser];
+    await AsyncStorage.setItem("users", JSON.stringify(updatedUsers));
+
+    return { success: true, message: "Usuario registrado correctamente" };
   } catch (error) {
     console.error("Error al registrar usuario:", error);
     return { success: false, message: "Error al registrar usuario" };
@@ -25,20 +35,21 @@ export const registerUser = async (username: string, password: string) => {
 };
 
 // Función para verificar las credenciales
-export const loginUser = async (username: string, password: string) => {
+export const loginUser = async (usernameOrEmail: string, password: string) => {
   try {
     const users = await AsyncStorage.getItem("users");
     const parsedUsers = users ? JSON.parse(users) : [];
 
     const user = parsedUsers.find(
-      (user: any) => user.username === username && user.password === password
+      (user: any) =>
+        user.username === usernameOrEmail && user.password === password
     );
 
-    if (user) {
-      return { success: true, message: "Inicio de sesión exitoso" };
-    } else {
+    if (!user) {
       return { success: false, message: "Credenciales incorrectas" };
     }
+
+    return { success: true, message: "Inicio de sesión correcto" };
   } catch (error) {
     console.error("Error al iniciar sesión:", error);
     return { success: false, message: "Error al iniciar sesión" };
@@ -48,10 +59,10 @@ export const loginUser = async (username: string, password: string) => {
 // Función para limpiar las credenciales
 export const clearCredentials = async () => {
   try {
-    await AsyncStorage.removeItem("users"); // Elimina los usuarios almacenados
+    await AsyncStorage.removeItem("credentials");
     return { success: true, message: "Credenciales eliminadas correctamente" };
   } catch (error) {
-    console.error("Error al limpiar las credenciales:", error);
-    return { success: false, message: "Error al limpiar las credenciales" };
+    console.error("Error al cerrar sesión:", error);
+    return { success: false, message: "Error al cerrar sesión" };
   }
 };
