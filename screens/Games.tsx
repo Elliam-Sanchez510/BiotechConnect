@@ -17,11 +17,11 @@ const Games = (): JSX.Element => {
             <Text style={styles.title}>Elige tu reto:</Text>
 
             <View style={styles.cardContainer}>
-                <GameCard
-                    title="Unir con una raya"
-                    description="Relaciona términos biológicos con sus definiciones."
-                    icon={<MaterialIcons name="link" size={24} color="#1b5e20" />}
-                    onPress={() => router.push("/Joinwithadas")}
+            <GameCard
+                    title="Unir"
+                    description="Responde preguntas y pon a prueba tus conocimientos."
+                    icon={<FontAwesome5 name="check-circle" size={24} color="#1b5e20" />}
+                    onPress={() => router.push("/Bind")}
                 />
 
                 <GameCard

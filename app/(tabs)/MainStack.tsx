@@ -4,7 +4,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import Games from "../../screens/Games";
 import BottomTabs from "./_layout";
-import Joinwithadas from "./Joinwithadas";
+import Bind from "../Bind";
+
 
 const Stack = createNativeStackNavigator();
 
@@ -20,13 +21,12 @@ const MainStack = () => {
           }}
         />
         <Stack.Screen
-          name="Joinwithadas"
-          component={Joinwithadas}
+          name="Bind"
+          component={Bind}
           options={{
             headerShown: false,
           }}
         />
-       
         <Stack.Screen
           name="Tabs"
           component={BottomTabs}
