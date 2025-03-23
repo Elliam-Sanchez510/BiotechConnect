@@ -1,9 +1,9 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import WelcomeScreen from "../screens/WelcomeScreen";
-import LoginScreen from "../screens/LoginScreen";
-import Games from "../../screens/Games";
+import WelcomeScreen from "../../components/screens/WelcomeScreen";
+import LoginScreen from "../../components/screens/LoginScreen";
+import Games from "../../components/screens/Games";
 import BottomTabs from "./BottomTabs"; // Cambia la ruta si es necesario
 import Bind from "../Bind";
 

@@ -1,8 +1,8 @@
 import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import WelcomeScreen from "../screens/WelcomeScreen";
-import LoginScreen from "../screens/LoginScreen";
+import WelcomeScreen from "../../components/screens/WelcomeScreen";
+import LoginScreen from "../../components/screens/LoginScreen";
 import BottomTabs from "./BottomTabs"; // Importa las tabs desde el archivo correcto
 
 const Stack = createStackNavigator();

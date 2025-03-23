@@ -1,5 +1,5 @@
-import Instructions from "@/components/Instructions";
-import { trueOrFalseData } from "@/components/TrueOrFalseData.ts";
+import Instructions from "@/components/screens/trueOrFalse/Instructions";
+import { trueOrFalseData } from "@/components/screens/trueOrFalse/TrueOrFalseData.ts";
 import React, { useState } from "react";
 import { View, Text, StyleSheet, Button, ScrollView } from "react-native";
 

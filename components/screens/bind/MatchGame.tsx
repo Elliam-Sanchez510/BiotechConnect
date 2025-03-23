@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, Alert, Button } from "react-native";
 import MatchItem from "./MatchItem";
-import { matchData, shuffledAnswers } from "./BindData";
+import { matchData, shuffledAnswers } from "../../BindData";
 
 const MatchGame = () => {
     const [selectedQuestion, setSelectedQuestion] = useState<number | null>(null);
