@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ScrollView, View, StyleSheet } from "react-native";
 import BindInstructions from "@/components/BindInstructions";
-import MatchGame from "@/components/MatchGame";
+import MatchGame from "@/components/screens/bind/MatchGame";
 
 export function Bind() {
     const [gameStarted, setGameStarted] = useState(false);
