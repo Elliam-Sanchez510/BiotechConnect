@@ -1,11 +1,11 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
-import Home from "../../screens/Home";
-import Games from "../../screens/Games";
-import Books from "../../screens/Books";
-import Videos from "../../screens/Videos";
-import Profile from "../../screens/Profile";
+import Home from "../../components/screens/Home";
+import Games from "../../components/screens/Games";
+import Books from "../../components/screens/Books";
+import Videos from "../../components/screens/Videos";
+import Profile from "../../components/screens/Profile";
 import { Entypo } from "@expo/vector-icons";
 import { StyleSheet } from "react-native";
 
