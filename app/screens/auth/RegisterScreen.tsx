@@ -1,18 +1,20 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, Button, StyleSheet } from "react-native";
+import { registerUser } from "../../utils/auth";
 
-export default function LoginScreen({ navigation }: { navigation: any }) {
+export default function RegisterScreen() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
 
-  const handleLogin = () => {
-    // Aquí puedes agregar lógica de autenticación
-    navigation.replace("MainTabs"); // Navega a las tabs principales después de iniciar sesión
+  const handleRegister = async () => {
+    const result = await registerUser(username, password);
+    setMessage(result.message);
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Iniciar Sesión</Text>
+      <Text style={styles.title}>Registrar Usuario</Text>
       <TextInput
         style={styles.input}
         placeholder="Usuario"
@@ -26,7 +28,8 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
         value={password}
         onChangeText={setPassword}
       />
-      <Button title="Iniciar Sesión" onPress={handleLogin} />
+      <Button title="Registrar" onPress={handleRegister} />
+      {message ? <Text style={styles.message}>{message}</Text> : null}
     </View>
   );
 }
@@ -49,5 +52,10 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 8,
     marginBottom: 16,
+  },
+  message: {
+    marginTop: 16,
+    textAlign: "center",
+    color: "green",
   },
 });

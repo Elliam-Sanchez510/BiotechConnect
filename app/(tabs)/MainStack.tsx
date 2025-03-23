@@ -1,10 +1,11 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import WelcomeScreen from "../../components/screens/WelcomeScreen";
-import LoginScreen from "../../components/screens/LoginScreen";
-import Games from "../../components/screens/Games";
-import BottomTabs from "./BottomTabs"; // Cambia la ruta si es necesario
+import WelcomeScreen from "../screens/WelcomeScreen";
+import LoginScreen from "../screens/auth/LoginScreen";
+import RegisterScreen from "../screens/auth/RegisterScreen"; // Importa la pantalla de registro
+import Games from "../screens/Games";
+import BottomTabs from "./BottomTabs";
 import Bind from "../Bind";
 
 const Stack = createNativeStackNavigator();
@@ -15,13 +16,6 @@ const MainStack = () => {
       <Stack.Screen
         name="Welcome"
         component={WelcomeScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="Login"
-        component={LoginScreen}
         options={{
           headerShown: false,
         }}
