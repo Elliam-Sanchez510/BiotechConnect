@@ -3,11 +3,11 @@ import { StyleSheet, View } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
 import Entypo from "@expo/vector-icons/Entypo";
-import Home from "../../screens/Home";
-import Books from "../../screens/Books";
-import Videos from "../../screens/Videos";
-import Profile from "../../screens/Profile";
-import Games from "../../screens/Games";
+import Home from "../../components/screens/Home";
+import Books from "../../components/screens/Books";
+import Videos from "../../components/screens/Videos";
+import Profile from "../../components/screens/Profile";
+import Games from "../../components/screens/Games";
 
 const Tab = createBottomTabNavigator();
 

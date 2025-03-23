@@ -2,7 +2,7 @@ import React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import Games from "../../screens/Games";
+import Games from "../../components/screens/Games";
 import BottomTabs from "./_layout";
 import Bind from "../Bind";
 

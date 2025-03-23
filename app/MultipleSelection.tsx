@@ -1,5 +1,5 @@
 import { questions } from "@/components/data";
-import QuestionCard from "@/screens/QuestionCard";
+import QuestionCard from "@/components/screens/QuestionCard";
 import React, { useState } from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 
