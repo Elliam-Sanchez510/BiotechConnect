@@ -2,11 +2,10 @@ import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import WelcomeScreen from "../screens/WelcomeScreen";
-import LoginScreen from "../screens/auth/LoginScreen";
-import RegisterScreen from "../screens/auth/RegisterScreen"; // Importa la pantalla de registro
 import Games from "../screens/Games";
 import BottomTabs from "./BottomTabs";
 import Bind from "../Bind";
+
 
 const Stack = createNativeStackNavigator();
 
@@ -34,6 +33,7 @@ const MainStack = () => {
           headerShown: false,
         }}
       />
+
       <Stack.Screen
         name="Tabs"
         component={BottomTabs}
