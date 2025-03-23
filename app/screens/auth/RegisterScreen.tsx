@@ -2,14 +2,29 @@ import React, { useState } from "react";
 import { View, Text, TextInput, Button, StyleSheet } from "react-native";
 import { registerUser } from "../../utils/auth";
 
-export default function RegisterScreen() {
-  const [username, setUsername] = useState("");
+export default function RegisterScreen({ navigation }: { navigation: any }) {
+  const [completeName, setCompleteName] = useState("");
+  const [usernameOrEmail, setUsernameOrEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
   const handleRegister = async () => {
-    const result = await registerUser(username, password);
+    // Validar si los campos están vacíos
+    if (!completeName.trim() || !usernameOrEmail.trim() || !password.trim()) {
+      setMessage("Por favor, completa todos los campos.");
+      return;
+    }
+
+    // Llamar a la función de registro
+    const result = await registerUser(completeName, usernameOrEmail, password);
     setMessage(result.message);
+
+    if (result.success) {
+      setCompleteName("");
+      setUsernameOrEmail("");
+      setPassword("");
+      navigation.replace("Login"); // Redirige al usuario a la pantalla de inicio de sesión
+    }
   };
 
   return (
@@ -17,9 +32,15 @@ export default function RegisterScreen() {
       <Text style={styles.title}>Registrar Usuario</Text>
       <TextInput
         style={styles.input}
-        placeholder="Usuario"
-        value={username}
-        onChangeText={setUsername}
+        placeholder="Nombre Completo"
+        value={completeName}
+        onChangeText={setCompleteName}
+      />
+      <TextInput
+        style={styles.input}
+        placeholder="Usuario o Correo Electrónico"
+        value={usernameOrEmail}
+        onChangeText={setUsernameOrEmail}
       />
       <TextInput
         style={styles.input}

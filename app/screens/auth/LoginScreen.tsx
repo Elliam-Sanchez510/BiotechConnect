@@ -3,16 +3,30 @@ import { View, Text, TextInput, Button, StyleSheet } from "react-native";
 import { loginUser } from "../../utils/auth";
 
 export default function LoginScreen({ navigation }: { navigation: any }) {
-  const [username, setUsername] = useState("");
+  const [usernameOrEmail, setUsernameOrEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
   const handleLogin = async () => {
-    const result = await loginUser(username, password);
-    if (result.success) {
-      navigation.replace("MainTabs"); // Redirige a las tabs principales
-    } else {
+    try {
+      // Validar si los campos están vacíos
+      if (!usernameOrEmail.trim() || !password.trim()) {
+        setMessage("Por favor, completa todos los campos.");
+        return;
+      }
+
+      // Llamar a la función de inicio de sesión
+      const result = await loginUser(usernameOrEmail, password);
       setMessage(result.message);
+
+      if (result.success) {
+        setUsernameOrEmail("");
+        setPassword("");
+        navigation.replace("MainTabs"); // Redirige al usuario a la pantalla de inicio
+      }
+    } catch (error) {
+      setMessage("Ocurrió un error. Por favor, inténtalo de nuevo.");
+      console.error("Login error:", error);
     }
   };
 
@@ -21,9 +35,9 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
       <Text style={styles.title}>Iniciar Sesión</Text>
       <TextInput
         style={styles.input}
-        placeholder="Usuario"
-        value={username}
-        onChangeText={setUsername}
+        placeholder="Usuario o Correo Electrónico"
+        value={usernameOrEmail}
+        onChangeText={setUsernameOrEmail}
       />
       <TextInput
         style={styles.input}
