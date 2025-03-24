@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, Button, StyleSheet } from "react-native";
 import { loginUser } from "../../utils/auth";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function LoginScreen({ navigation }: { navigation: any }) {
   const [usernameOrEmail, setUsernameOrEmail] = useState("");
@@ -8,21 +9,25 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
   const [message, setMessage] = useState("");
 
   const handleLogin = async () => {
+    const result = await loginUser(username, password);
+
+    if (result.success) {
+      await AsyncStorage.setItem("username", username);
+      navigation.replace("MainTabs");
+    } else {
     try {
-      // Validar si los campos están vacíos
       if (!usernameOrEmail.trim() || !password.trim()) {
         setMessage("Por favor, completa todos los campos.");
         return;
       }
 
-      // Llamar a la función de inicio de sesión
       const result = await loginUser(usernameOrEmail, password);
       setMessage(result.message);
 
       if (result.success) {
         setUsernameOrEmail("");
         setPassword("");
-        navigation.replace("MainTabs"); // Redirige al usuario a la pantalla de inicio
+        navigation.replace("MainTabs");
       }
     } catch (error) {
       setMessage("Ocurrió un error. Por favor, inténtalo de nuevo.");
