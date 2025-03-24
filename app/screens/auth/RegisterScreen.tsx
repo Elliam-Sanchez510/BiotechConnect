@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, Button, StyleSheet } from "react-native";
 import { registerUser } from "../../utils/auth";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function RegisterScreen() {
   const [username, setUsername] = useState("");
@@ -9,7 +10,13 @@ export default function RegisterScreen() {
 
   const handleRegister = async () => {
     const result = await registerUser(username, password);
-    setMessage(result.message);
+
+    if (result.success) {
+      await AsyncStorage.setItem("username", username);
+      setMessage("Registro exitoso");
+    } else {
+      setMessage(result.message);
+    }
   };
 
   return (

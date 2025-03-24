@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Text, View, StyleSheet, ScrollView, Alert } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import ProfileImage from './profile/ProfileImage';
 import StatusIndicator from './profile/StatusIndicator';
 import OptionsList from './profile/OptionsList';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { clearCredentials } from "../utils/auth";
 
 interface ProfileProps {
@@ -12,8 +13,24 @@ interface ProfileProps {
 
 const Profile = ({ navigation }: ProfileProps): JSX.Element => {
     const [profileImage, setProfileImage] = useState('https://picsum.photos/100');
-    const [username] = useState('Usuario123');
+    const [username, setUsername] = useState('');
     const [isOnline] = useState(true);
+
+    useEffect(() => {
+        const loadUserData = async () => {
+            const storedUsername = await AsyncStorage.getItem("username");
+            const storedProfileImage = await AsyncStorage.getItem("profileImage");
+
+            if (storedUsername) {
+                setUsername(storedUsername);
+            }
+            if (storedProfileImage) {
+                setProfileImage(storedProfileImage);
+            }
+        };
+
+        loadUserData();
+    }, []);
 
     const handleChangeImage = async () => {
         const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -31,7 +48,9 @@ const Profile = ({ navigation }: ProfileProps): JSX.Element => {
         });
 
         if (!result.canceled) {
-            setProfileImage(result.assets[0].uri);
+            const newImageUri = result.assets[0].uri;
+            setProfileImage(newImageUri);
+            await AsyncStorage.setItem("profileImage", newImageUri);
         }
     };
 
@@ -55,7 +74,7 @@ const Profile = ({ navigation }: ProfileProps): JSX.Element => {
         { title: 'Centro de actividades', icon: 'time-outline', navigateTo: 'ActivityCenter' },
         { title: 'Guardado', icon: 'bookmark-outline', navigateTo: 'Saved' },
         { title: 'Modo oscuro', icon: 'moon-outline', navigateTo: 'DarkMode' },
-        { title: 'Cerrar sesión', icon: 'log-out-outline', navigateTo: handleLogout } // handleLogout como función
+        { title: 'Cerrar sesión', icon: 'log-out-outline', navigateTo: handleLogout }
     ];
 
     return (

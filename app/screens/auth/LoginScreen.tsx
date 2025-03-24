@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, Button, StyleSheet } from "react-native";
 import { loginUser } from "../../utils/auth";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function LoginScreen({ navigation }: { navigation: any }) {
   const [username, setUsername] = useState("");
@@ -9,8 +10,10 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
 
   const handleLogin = async () => {
     const result = await loginUser(username, password);
+
     if (result.success) {
-      navigation.replace("MainTabs"); // Redirige a las tabs principales
+      await AsyncStorage.setItem("username", username);
+      navigation.replace("MainTabs");
     } else {
       setMessage(result.message);
     }
