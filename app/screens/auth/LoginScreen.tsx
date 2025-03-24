@@ -9,29 +9,30 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
   const [message, setMessage] = useState("");
 
   const handleLogin = async () => {
-    const result = await loginUser(username, password);
+    const result = await loginUser(usernameOrEmail, password);
 
     if (result.success) {
-      await AsyncStorage.setItem("username", username);
+      await AsyncStorage.setItem("username", usernameOrEmail);
       navigation.replace("MainTabs");
     } else {
-    try {
-      if (!usernameOrEmail.trim() || !password.trim()) {
-        setMessage("Por favor, completa todos los campos.");
-        return;
-      }
+      try {
+        if (!usernameOrEmail.trim() || !password.trim()) {
+          setMessage("Por favor, completa todos los campos.");
+          return;
+        }
 
-      const result = await loginUser(usernameOrEmail, password);
-      setMessage(result.message);
+        const result = await loginUser(usernameOrEmail, password);
+        setMessage(result.message);
 
-      if (result.success) {
-        setUsernameOrEmail("");
-        setPassword("");
-        navigation.replace("MainTabs");
+        if (result.success) {
+          setUsernameOrEmail("");
+          setPassword("");
+          navigation.replace("MainTabs");
+        }
+      } catch (error) {
+        setMessage("Ocurrió un error. Por favor, inténtalo de nuevo.");
+        console.error("Login error:", error);
       }
-    } catch (error) {
-      setMessage("Ocurrió un error. Por favor, inténtalo de nuevo.");
-      console.error("Login error:", error);
     }
   };
 
