@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, Button, StyleSheet } from "react-native";
 import { registerUser } from "../../utils/auth";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function RegisterScreen({ navigation }: { navigation: any }) {
   const [completeName, setCompleteName] = useState("");
@@ -9,21 +10,26 @@ export default function RegisterScreen({ navigation }: { navigation: any }) {
   const [message, setMessage] = useState("");
 
   const handleRegister = async () => {
-    // Validar si los campos están vacíos
     if (!completeName.trim() || !usernameOrEmail.trim() || !password.trim()) {
       setMessage("Por favor, completa todos los campos.");
       return;
     }
 
-    // Llamar a la función de registro
     const result = await registerUser(completeName, usernameOrEmail, password);
     setMessage(result.message);
+
+    if (result.success) {
+      await AsyncStorage.setItem("username", usernameOrEmail);
+      setMessage("Registro exitoso");
+    } else {
+      setMessage(result.message);
+    }
 
     if (result.success) {
       setCompleteName("");
       setUsernameOrEmail("");
       setPassword("");
-      navigation.replace("Login"); // Redirige al usuario a la pantalla de inicio de sesión
+      navigation.replace("Login");
     }
   };
 
