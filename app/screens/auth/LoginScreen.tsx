@@ -1,7 +1,13 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, Button, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+} from "react-native";
 import { loginUser } from "../../utils/auth";
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function LoginScreen({ navigation }: { navigation: any }) {
   const [usernameOrEmail, setUsernameOrEmail] = useState("");
@@ -9,54 +15,50 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
   const [message, setMessage] = useState("");
 
   const handleLogin = async () => {
-    const result = await loginUser(usernameOrEmail, password);
-
-    if (result.success) {
-      await AsyncStorage.setItem("username", usernameOrEmail);
-      navigation.replace("MainTabs");
-    } else {
-      try {
-        if (!usernameOrEmail.trim() || !password.trim()) {
-          setMessage("Por favor, completa todos los campos.");
-          return;
-        }
-
-        const result = await loginUser(usernameOrEmail, password);
+    if (!usernameOrEmail.trim() || !password.trim()) {
+      setMessage("Por favor, completa todos los campos.");
+      return;
+    }
+    try {
+      const result = await loginUser(usernameOrEmail, password);
+      if (result.success) {
+        await AsyncStorage.setItem("username", usernameOrEmail);
+        setUsernameOrEmail("");
+        setPassword("");
+        navigation.replace("MainTabs");
+      } else {
         setMessage(result.message);
-
-        if (result.success) {
-          setUsernameOrEmail("");
-          setPassword("");
-          navigation.replace("MainTabs");
-        }
-      } catch (error) {
-        setMessage("Ocurrió un error. Por favor, inténtalo de nuevo.");
-        console.error("Login error:", error);
       }
+    } catch (error) {
+      setMessage("Ocurrió un error. Por favor, inténtalo de nuevo.");
+      console.error("Login error:", error);
     }
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Iniciar Sesión</Text>
+      <Text style={styles.title}>🌿 Iniciar Sesión</Text>
       <TextInput
         style={styles.input}
         placeholder="Usuario o Correo Electrónico"
+        placeholderTextColor="#6c757d"
         value={usernameOrEmail}
         onChangeText={setUsernameOrEmail}
       />
       <TextInput
         style={styles.input}
         placeholder="Contraseña"
+        placeholderTextColor="#6c757d"
         secureTextEntry
         value={password}
         onChangeText={setPassword}
       />
-      <Button title="Iniciar Sesión" onPress={handleLogin} />
-      <Button
-        title="¿No tienes cuenta? Regístrate"
-        onPress={() => navigation.navigate("Register")}
-      />
+      <TouchableOpacity style={styles.button} onPress={handleLogin}>
+        <Text style={styles.buttonText}>Iniciar Sesión</Text>
+      </TouchableOpacity>
+      <TouchableOpacity onPress={() => navigation.navigate("Register")}>
+        <Text style={styles.link}>¿No tienes cuenta? Regístrate</Text>
+      </TouchableOpacity>
       {message ? <Text style={styles.message}>{message}</Text> : null}
     </View>
   );
@@ -66,24 +68,47 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
-    padding: 16,
+    padding: 20,
+    backgroundColor: "#f4f8f2",
   },
   title: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: "bold",
-    marginBottom: 16,
+    marginBottom: 20,
     textAlign: "center",
+    color: "#2d6a4f",
   },
   input: {
     borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
-    padding: 8,
+    borderColor: "#6c757d",
+    borderRadius: 10,
+    padding: 12,
     marginBottom: 16,
+    backgroundColor: "#ffffff",
+    fontSize: 16,
+  },
+  button: {
+    backgroundColor: "#2d6a4f",
+    padding: 15,
+    borderRadius: 10,
+    alignItems: "center",
+    marginBottom: 10,
+  },
+  buttonText: {
+    color: "#ffffff",
+    fontSize: 18,
+    fontWeight: "bold",
+  },
+  link: {
+    color: "#1b4332",
+    fontSize: 16,
+    textAlign: "center",
+    textDecorationLine: "underline",
   },
   message: {
     marginTop: 16,
     textAlign: "center",
-    color: "red",
+    color: "#d90429",
+    fontSize: 16,
   },
 });
