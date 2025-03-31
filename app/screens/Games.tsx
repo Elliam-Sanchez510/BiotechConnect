@@ -1,88 +1,112 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React from "react";
+import { View, Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-import { MaterialIcons, FontAwesome5, Ionicons } from '@expo/vector-icons';
-import GameCard from './GameCard';
+import { FontAwesome5, Ionicons } from "@expo/vector-icons";
+import GameCard from "./GameCard";
 
-const Games = (): JSX.Element => {
-    const router = useRouter();
+const gameData = [
+  {
+    title: "Unir",
+    description: "Responde preguntas y pon a prueba tus conocimientos.",
+    icon: <FontAwesome5 name="check-circle" size={24} color="#1b5e20" />,
+    route: "/Bind",
+  },
+  {
+    title: "Selección Múltiple",
+    description: "Responde preguntas y pon a prueba tus conocimientos.",
+    icon: <FontAwesome5 name="check-circle" size={24} color="#1b5e20" />,
+    route: "/MultipleSelection",
+  },
+  {
+    title: "Falso o Verdadero",
+    description: "Descubre mitos y verdades sobre la biología.",
+    icon: <Ionicons name="help-circle" size={24} color="#1b5e20" />,
+    route: "/TrueOrFalse",
+  },
+  {
+    title: "Sopa de Letras",
+    description:
+      "Encuentra palabras clave sobre biología en el menor tiempo posible.",
+    icon: <FontAwesome5 name="font" size={24} color="#1b5e20" />,
+    route: "/WordSearch",
+  },
+];
 
-    return (
-        <View style={styles.container}>
-            <Text style={styles.subtitle}>
-                Aprende biología de forma divertida con nuestros juegos diseñados
-                para desafiar tu conocimiento y reforzar conceptos clave.
-            </Text>
+const Games = () => {
+  const router = useRouter();
 
-            <Text style={styles.title}>Elige tu reto:</Text>
+  return (
+    <View style={styles.container}>
+      <Text style={styles.subtitle}>
+        Aprende biología de forma divertida con nuestros juegos diseñados para
+        desafiar tu conocimiento y reforzar conceptos clave.
+      </Text>
 
-            <View style={styles.cardContainer}>
-            <GameCard
-                    title="Unir"
-                    description="Responde preguntas y pon a prueba tus conocimientos."
-                    icon={<FontAwesome5 name="check-circle" size={24} color="#1b5e20" />}
-                    onPress={() => router.push("/Bind")}
-                />
+      <Text style={styles.title}>Elige tu reto:</Text>
 
-                <GameCard
-                    title="Selección Múltiple"
-                    description="Responde preguntas y pon a prueba tus conocimientos."
-                    icon={<FontAwesome5 name="check-circle" size={24} color="#1b5e20" />}
-                    onPress={() => router.push("/MultipleSelection")}
-                />
-
-                <GameCard
-                    title="Falso o Verdadero"
-                    description="Descubre mitos y verdades sobre la biología."
-                    icon={<Ionicons name="help-circle" size={24} color="#1b5e20" />}
-                    onPress={() => router.push("/TrueOrFalse")}
-                />
-
-                <GameCard
-                    title="Sopa de Letras"
-                    description="Encuentra palabras clave sobre biología en el menor tiempo posible."
-                    icon={<FontAwesome5 name="font" size={24} color="#1b5e20" />}
-                    onPress={() => router.push("/WordSearch")}
-                />
-            </View>
-        </View>
-    );
+      <View style={styles.cardContainer}>
+        {gameData.map((game, index) => (
+          <GameCard
+            key={index}
+            title={game.title}
+            description={game.description}
+            icon={game.icon}
+            onPress={() =>
+              router.push(
+                game.route as
+                  | `/Bind`
+                  | `/MultipleSelection`
+                  | `/TrueOrFalse`
+                  | `/WordSearch`
+              )
+            }
+          />
+        ))}
+      </View>
+    </View>
+  );
 };
-
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: '#e8f5e9',
-        justifyContent: 'center',
-        alignItems: 'center',
-        paddingVertical: 20,
-        paddingHorizontal: 20,
-    },
-    subtitle: {
-        color: '#388e3c',
-        textAlign: 'center',
-        marginBottom: 20,
-        fontSize: 16,
-        fontWeight: 'bold',
-    },
-    title: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        marginBottom: 10,
-        color: '#1b5e20',
-    },
-    cardContainer: {
-        backgroundColor: '#2e7d32',
-        borderRadius: 15,
-        padding: 20,
-        width: '95%',
-        alignItems: 'center',
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 4,
-        elevation: 6,
-    },
+  container: {
+    flex: 1,
+    backgroundColor: "#1b5e20",
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: 20,
+    paddingHorizontal: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 10,
+    color: "#ffffff",
+    textAlign: "center",
+  },
+  subtitle: {
+    color: "#c8e6c9",
+    textAlign: "center",
+    marginBottom: 20,
+    fontSize: 16,
+    fontWeight: "400",
+  },
+  cardContainer: {
+    width: "100%",
+    alignItems: "center",
+    paddingVertical: 10,
+  },
+  gameCard: {
+    marginBottom: 15,
+    backgroundColor: "#2e7d32",
+    borderRadius: 15,
+    padding: 20,
+    width: "90%",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 6,
+    elevation: 8,
+  },
 });
 
 export default Games;
