@@ -31,7 +31,6 @@ export default function App() {
       <Stack.Screen name="ActivityCenter" component={ActivityCenter} />
       <Stack.Screen name="Saved" component={Saved} />
       <Stack.Screen name="DarkMode" component={DarkMode} />
-
     </Stack.Navigator>
   );
 }

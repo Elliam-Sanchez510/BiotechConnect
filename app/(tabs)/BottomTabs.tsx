@@ -31,6 +31,7 @@ const BottomTabs = () => {
             <Entypo name="home" size={size + 6} color={color} />
           ),
           tabBarLabel: "Inicio",
+          headerShown: false,
         }}
       />
       <Tab.Screen
@@ -41,6 +42,7 @@ const BottomTabs = () => {
             <Entypo name="game-controller" size={size} color={color} />
           ),
           tabBarLabel: "Mis Juegos",
+          headerShown: false,
         }}
       />
       <Tab.Screen
@@ -51,6 +53,7 @@ const BottomTabs = () => {
             <Entypo name="book" size={size} color={color} />
           ),
           tabBarLabel: "Mis Libros",
+          headerShown: false,
         }}
       />
       <Tab.Screen
@@ -61,6 +64,7 @@ const BottomTabs = () => {
             <Entypo name="video" size={size} color={color} />
           ),
           tabBarLabel: "Videos",
+          headerShown: false,
         }}
       />
       <Tab.Screen
@@ -71,6 +75,7 @@ const BottomTabs = () => {
             <Entypo name="user" size={size} color={color} />
           ),
           tabBarLabel: "Perfil",
+          headerShown: false,
         }}
       />
     </Tab.Navigator>
