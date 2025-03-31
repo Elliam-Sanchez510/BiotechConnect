@@ -9,7 +9,7 @@ import {
 } from "react-native";
 
 import Card from "@/components/Home/Cards";
-import { FontAwesome5 } from "@expo/vector-icons";
+import { FontAwesome5, Entypo } from "@expo/vector-icons";
 import { librosLeidos, UltimosVideos } from "../utils/data";
 
 interface HomeProps {
@@ -39,6 +39,9 @@ const Home = ({ navigation }: HomeProps) => {
               <Text style={styles.cardText}>{libro.titulo}</Text>
               <Text>{libro.autor}</Text>
               <Text>{libro.fechaLectura}</Text>
+              <View style={{ flexDirection: "row", alignItems: "center" }}>
+                <Entypo name="book" size={24} color="black" />
+              </View>
             </View>
           ))}
         </View>
@@ -50,6 +53,9 @@ const Home = ({ navigation }: HomeProps) => {
               <Text>{video.detalle}</Text>
               <Text>{video.fechaPublicacion}</Text>
               <Text>{video.duracion}</Text>
+              <View className="flex-row items-center">
+                <FontAwesome5 name="youtube" size={24} color="black" />
+              </View>
             </View>
           ))}
         </View>
