@@ -1,10 +1,17 @@
 import React from 'react'
-import { Text, View, StyleSheet } from 'react-native'
+import { Text, View, StyleSheet, TouchableOpacity } from 'react-native'
 
 export function Books() {
+  const handlePress = () => {
+    console.log('Botón de subir PDF presionado')
+  }
+
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Books</Text>
+      <Text style={styles.text}>Subir PDF</Text>
+      <TouchableOpacity style={styles.button} onPress={handlePress}>
+        <Text style={styles.buttonText}>Seleccionar PDF</Text>
+      </TouchableOpacity>
     </View>
   )
 }
@@ -19,6 +26,18 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 20,
     color: '#333',
+    marginBottom: 20,
+  },
+  button: {
+    backgroundColor: '#007BFF',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 5,
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 })
 
