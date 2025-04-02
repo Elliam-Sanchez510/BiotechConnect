@@ -50,3 +50,5 @@ export const trueOrFalseData = [
         explanation: "La mitosis produce células somáticas (no sexuales). La meiosis es el proceso que produce células sexuales (óvulos y esperma).",
     },
 ];
+
+export default trueOrFalseData;
