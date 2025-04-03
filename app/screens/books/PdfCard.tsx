@@ -1,6 +1,7 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { DeleteConfirmationModal } from './DeleteConfirmationModal';
 
 type PdfCardProps = {
     pdf: {
@@ -14,73 +15,135 @@ type PdfCardProps = {
     formatFileSize: (bytes?: number) => string;
 };
 
-export const PdfCard: React.FC<PdfCardProps> = ({ pdf, onDelete, formatDate, formatFileSize }) => {
+export const PdfCard: React.FC<PdfCardProps> = ({
+    pdf,
+    onDelete,
+    formatDate,
+    formatFileSize,
+}) => {
+    const [showModal, setShowModal] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    const handleDeletePress = () => {
+        setShowModal(true);
+    };
+
+    const handleConfirmDelete = async () => {
+        setIsDeleting(true);
+        try {
+            await onDelete(pdf.id);
+            setShowModal(false);
+        } catch (error) {
+            Alert.alert('Error', 'No se pudo eliminar el PDF');
+            console.error('Error deleting PDF:', error);
+        } finally {
+            setIsDeleting(false);
+        }
+    };
+
+    const handleCancelDelete = () => {
+        setShowModal(false);
+    };
+
     return (
-        <View style={styles.pdfCard}>
-            <View style={styles.pdfInfo}>
-                <View style={styles.pdfTitle}>
-                    <MaterialIcons name="picture-as-pdf" size={24} color="#e63946" />
-                    <Text style={styles.pdfName} numberOfLines={1} ellipsizeMode="middle">
-                        {pdf.name}
-                    </Text>
-                </View>
-                <View style={styles.metaData}>
-                    <View style={styles.metaItem}>
-                        <MaterialIcons name="access-time" size={14} color="#64748b" />
-                        <Text style={styles.metaText}>{formatDate(pdf.uploadDate)}</Text>
+        <>
+            {/* Tarjeta de PDF */}
+            <View style={styles.cardContainer}>
+                <View style={styles.pdfCard}>
+                    <View style={styles.pdfInfo}>
+                        <View style={styles.pdfHeader}>
+                            <MaterialIcons name="picture-as-pdf" size={24} color="#e63946" />
+                            <Text style={styles.pdfName} numberOfLines={1} ellipsizeMode="middle">
+                                {pdf.name}
+                            </Text>
+                        </View>
+
+                        <View style={styles.metadataContainer}>
+                            <View style={styles.metadataItem}>
+                                <MaterialIcons name="access-time" size={14} color="#64748b" />
+                                <Text style={styles.metadataText}>{formatDate(pdf.uploadDate)}</Text>
+                            </View>
+
+                            <View style={styles.metadataItem}>
+                                <MaterialIcons name="storage" size={14} color="#64748b" />
+                                <Text style={styles.metadataText}>{formatFileSize(pdf.size)}</Text>
+                            </View>
+                        </View>
                     </View>
-                    <View style={styles.metaItem}>
-                        <MaterialIcons name="storage" size={14} color="#64748b" />
-                        <Text style={styles.metaText}>{formatFileSize(pdf.size)}</Text>
-                    </View>
+
+                    <TouchableOpacity
+                        style={styles.deleteButton}
+                        onPress={handleDeletePress}
+                        disabled={isDeleting}
+                    >
+                        <MaterialIcons
+                            name="delete"
+                            size={24}
+                            color={isDeleting ? "#ccc" : "#e63946"}
+                        />
+                    </TouchableOpacity>
                 </View>
             </View>
-            <TouchableOpacity style={styles.deleteButton} onPress={() => onDelete(pdf.id)}>
-                <MaterialIcons name="delete" size={24} color="#e63946" />
-            </TouchableOpacity>
-        </View>
+
+            {/* Modal de Confirmación */}
+            <DeleteConfirmationModal
+                visible={showModal}
+                onCancel={handleCancelDelete}
+                onConfirm={handleConfirmDelete}
+                isDeleting={isDeleting}
+                pdfName={pdf.name}
+            />
+        </>
     );
 };
 
 const styles = StyleSheet.create({
+    cardContainer: {
+        paddingHorizontal: 8,
+        marginBottom: 12,
+    },
     pdfCard: {
-        backgroundColor: '#ffffff',
-        padding: 12,
-        borderRadius: 8,
-        marginBottom: 10,
+        backgroundColor: '#fff',
+        borderRadius: 10,
+        padding: 16,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
         elevation: 2,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
     },
     pdfInfo: {
         flex: 1,
-        gap: 8,
+        marginRight: 12,
     },
-    pdfTitle: {
+    pdfHeader: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
+        marginBottom: 8,
     },
     pdfName: {
         fontSize: 16,
         fontWeight: '500',
         color: '#1e293b',
+        marginLeft: 8,
         flex: 1,
     },
-    metaData: {
+    metadataContainer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         paddingLeft: 32,
     },
-    metaItem: {
+    metadataItem: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 4,
     },
-    metaText: {
+    metadataText: {
         fontSize: 12,
         color: '#64748b',
+        marginLeft: 4,
     },
     deleteButton: {
         padding: 8,
