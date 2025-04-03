@@ -142,3 +142,5 @@ const styles = StyleSheet.create({
         color: '#fff',
     },
 });
+
+export default DeleteConfirmationModal;
