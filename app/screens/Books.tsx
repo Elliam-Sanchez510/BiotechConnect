@@ -1,17 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Text,
-  View,
-  StyleSheet,
-  TouchableOpacity,
-  Alert,
-  ActivityIndicator,
-  ScrollView,
-  Platform
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Alert } from 'react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { MaterialIcons } from '@expo/vector-icons';
+import { UploadButton } from './books/UploadButton';
+import { EmptyState } from './books/EmptyState';
+import { PdfCard } from './books/PdfCard';
 
 type PdfFile = {
   id: string;
@@ -25,7 +18,6 @@ export function Books() {
   const [pdfList, setPdfList] = useState<PdfFile[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  // Cargar PDFs al iniciar
   useEffect(() => {
     const loadPdfs = async () => {
       try {
@@ -113,65 +105,26 @@ export function Books() {
       month: '2-digit',
       year: 'numeric',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
     });
   };
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Gestor de Documentos PDF</Text>
-
-      <TouchableOpacity
-        style={[styles.uploadButton, isLoading && styles.disabledButton]}
-        onPress={selectPdf}
-        disabled={isLoading}
-        activeOpacity={0.7}
-      >
-        {isLoading ? (
-          <ActivityIndicator color="#fff" size="small" />
-        ) : (
-          <>
-            <MaterialIcons name="file-upload" size={20} color="white" />
-            <Text style={styles.buttonText}>Subir Nuevo PDF</Text>
-          </>
-        )}
-      </TouchableOpacity>
-
+      <UploadButton isLoading={isLoading} onPress={selectPdf} />
       <ScrollView style={styles.scrollContainer}>
         {pdfList.length === 0 ? (
-          <View style={styles.emptyState}>
-            <MaterialIcons name="picture-as-pdf" size={48} color="#94a3b8" />
-            <Text style={styles.emptyText}>No hay PDFs subidos aún</Text>
-            <Text style={styles.emptySubtext}>Presiona el botón para subir tu primer documento</Text>
-          </View>
+          <EmptyState />
         ) : (
           pdfList.map(pdf => (
-            <View key={pdf.id} style={styles.pdfCard}>
-              <View style={styles.pdfInfo}>
-                <View style={styles.pdfTitle}>
-                  <MaterialIcons name="picture-as-pdf" size={24} color="#e63946" />
-                  <Text style={styles.pdfName} numberOfLines={1} ellipsizeMode="middle">
-                    {pdf.name}
-                  </Text>
-                </View>
-                <View style={styles.metaData}>
-                  <View style={styles.metaItem}>
-                    <MaterialIcons name="access-time" size={14} color="#64748b" />
-                    <Text style={styles.metaText}>{formatDate(pdf.uploadDate)}</Text>
-                  </View>
-                  <View style={styles.metaItem}>
-                    <MaterialIcons name="storage" size={14} color="#64748b" />
-                    <Text style={styles.metaText}>{formatFileSize(pdf.size)}</Text>
-                  </View>
-                </View>
-              </View>
-              <TouchableOpacity
-                style={styles.deleteButton}
-                onPress={() => deletePdf(pdf.id)}
-              >
-                <MaterialIcons name="delete" size={24} color="#e63946" />
-              </TouchableOpacity>
-            </View>
+            <PdfCard
+              key={pdf.id}
+              pdf={pdf}
+              onDelete={deletePdf}
+              formatDate={formatDate}
+              formatFileSize={formatFileSize}
+            />
           ))
         )}
       </ScrollView>
@@ -192,106 +145,8 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     textAlign: 'center',
   },
-  uploadButton: {
-    backgroundColor: '#2563eb',
-    padding: 14,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginBottom: 16,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 8,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.2,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
-  },
-  disabledButton: {
-    opacity: 0.6,
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
   scrollContainer: {
     flex: 1,
-  },
-  emptyState: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 40,
-    gap: 12,
-  },
-  emptyText: {
-    fontSize: 18,
-    color: '#64748b',
-    textAlign: 'center',
-  },
-  emptySubtext: {
-    fontSize: 14,
-    color: '#94a3b8',
-    textAlign: 'center',
-  },
-  pdfCard: {
-    backgroundColor: '#ffffff',
-    padding: 12,
-    borderRadius: 8,
-    marginBottom: 10,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.1,
-        shadowRadius: 3,
-      },
-      android: {
-        elevation: 2,
-      },
-    }),
-  },
-  pdfInfo: {
-    flex: 1,
-    gap: 8,
-  },
-  pdfTitle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  pdfName: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: '#1e293b',
-    flex: 1,
-  },
-  metaData: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingLeft: 32,
-  },
-  metaItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-  },
-  metaText: {
-    fontSize: 12,
-    color: '#64748b',
-  },
-  deleteButton: {
-    padding: 8,
   },
 });
 
