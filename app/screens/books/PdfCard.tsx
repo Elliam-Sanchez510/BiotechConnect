@@ -7,12 +7,14 @@ type PdfCardProps = {
     pdf: {
         id: string;
         name: string;
+        uri: string;
         uploadDate: number;
         size?: number;
     };
     onDelete: (id: string) => void;
     formatDate: (timestamp: number) => string;
     formatFileSize: (bytes?: number) => string;
+    onPress?: (uri: string) => void;
 };
 
 export const PdfCard: React.FC<PdfCardProps> = ({
@@ -20,11 +22,20 @@ export const PdfCard: React.FC<PdfCardProps> = ({
     onDelete,
     formatDate,
     formatFileSize,
+    onPress
 }) => {
     const [showModal, setShowModal] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
 
-    const handleDeletePress = () => {
+    const handleCardPress = () => {
+        console.log(`PDF seleccionado: ${pdf.name} (${pdf.id})`);
+        if (onPress) {
+            onPress(pdf.uri);
+        }
+    };
+
+    const handleDeletePress = (e: any) => {
+        e.stopPropagation();
         setShowModal(true);
     };
 
@@ -47,8 +58,11 @@ export const PdfCard: React.FC<PdfCardProps> = ({
 
     return (
         <>
-            {/* Tarjeta de PDF */}
-            <View style={styles.cardContainer}>
+            <TouchableOpacity
+                style={styles.cardContainer}
+                onPress={handleCardPress}
+                activeOpacity={0.7}
+            >
                 <View style={styles.pdfCard}>
                     <View style={styles.pdfInfo}>
                         <View style={styles.pdfHeader}>
@@ -83,9 +97,8 @@ export const PdfCard: React.FC<PdfCardProps> = ({
                         />
                     </TouchableOpacity>
                 </View>
-            </View>
+            </TouchableOpacity>
 
-            {/* Modal de Confirmación */}
             <DeleteConfirmationModal
                 visible={showModal}
                 onCancel={handleCancelDelete}
