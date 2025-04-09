@@ -43,7 +43,7 @@ const data = [
 ];
 
 // Definir un array de colores para las tarjetas
-const cardColors = ["#4CAF50", "#8BC34A", "#00BCD4", "#9C27B0"];
+const cardColors = ["#9C27B0", "#4CAF50", "#8BC34A", "#00BCD4"];
 
 interface CardsProps {
   navigation: any;
