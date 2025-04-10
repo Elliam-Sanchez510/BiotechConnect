@@ -37,7 +37,7 @@ const MatchGame = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Unir con una Raya</Text>
+      <Text style={styles.title}>Selciona los pares</Text>
 
       {!gameOver ? (
         <>

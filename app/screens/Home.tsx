@@ -73,6 +73,7 @@ const Home = ({ navigation }: HomeProps) => {
 
 const styles = StyleSheet.create({
   scrollContainer: {
+    marginTop: "10%",
     flex: 1,
     backgroundColor: "#F5F5F5",
   },

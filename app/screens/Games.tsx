@@ -8,12 +8,18 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
+import GameCard from "./GameCard";
 
-const gameData = [
+const gameData: Array<{
+  title: string;
+  description: string;
+  icon: JSX.Element;
+  route: "/Bind" | "/MultipleSelection" | "/TrueOrFalse" | "/WordSearch";
+}> = [
   {
-    title: "Unir",
+    title: "Pares de Palabras",
     description: "Responde preguntas y pon a prueba tus conocimientos.",
-    icon: <FontAwesome5 name="check-circle" size={24} color="#4CAF50" />,
+    icon: <FontAwesome5 name="equals" size={24} color="#4CAF50" />,
     route: "/Bind",
   },
   {
@@ -45,32 +51,30 @@ const Games = () => {
       <View style={styles.container}>
         {/* Encabezado */}
         <Text style={styles.subtitle}>
-          Aprende biología de forma divertida con nuestros juegos diseñados para
-          desafiar tu conocimiento y reforzar conceptos clave.
+          🌟{" "}
+          <Text style={{ fontWeight: "bold", color: "#4CAF50" }}>
+            Aprende biología
+          </Text>{" "}
+          de forma divertida con nuestros{" "}
+          <Text style={{ fontStyle: "italic", color: "#2E7D32" }}>
+            juegos interactivos
+          </Text>{" "}
+          diseñados para desafiar tu conocimiento y reforzar conceptos clave. 🚀
         </Text>
         <Text style={styles.title}>Elige tu reto:</Text>
 
-        {/* Tarjetas de juegos */}
-        <View style={styles.cardContainer}>
+        <>
           {gameData.map((game, index) => (
-            <TouchableOpacity
-              key={index}
-              style={styles.gameCard}
-              onPress={() =>
-                router.push(
-                  game.route as
-                    | `/Bind`
-                    | `/MultipleSelection`
-                    | `/TrueOrFalse`
-                    | `/WordSearch`
-                )
-              }>
-              <View style={styles.cardIcon}>{game.icon}</View>
-              <Text style={styles.cardTitle}>{game.title}</Text>
-              <Text style={styles.cardDescription}>{game.description}</Text>
-            </TouchableOpacity>
+            <View key={index} style={styles.cardContainer}>
+              <GameCard
+                title={game.title}
+                description={game.description}
+                icon={game.icon}
+                onPress={() => router.push(game.route)}
+              />
+            </View>
           ))}
-        </View>
+        </>
       </View>
     </ScrollView>
   );
@@ -87,18 +91,22 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   title: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: "bold",
-    marginBottom: 20,
-    color: "#2E7D32", // Verde oscuro
+    color: "#2E7D32",
     textAlign: "center",
+    marginTop: 20,
+    marginBottom: 20,
   },
   subtitle: {
+    marginTop: 20,
+    fontSize: 18,
     color: "#6C757D",
     textAlign: "center",
     marginBottom: 20,
-    fontSize: 16,
-    fontWeight: "400",
+    marginHorizontal: 20,
+    marginVertical: 20,
+    fontStyle: "italic",
   },
   cardContainer: {
     width: "100%",
@@ -123,7 +131,7 @@ const styles = StyleSheet.create({
   cardTitle: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#2E7D32", // Verde oscuro
+    color: "#2E7D32",
     marginBottom: 5,
   },
   cardDescription: {
