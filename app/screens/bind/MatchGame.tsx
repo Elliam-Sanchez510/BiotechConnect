@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, Alert, Button } from "react-native";
 import MatchItem from "./MatchItem";
-import { matchData, shuffledAnswers } from "../../../components/BindData";
+import { matchData, shuffledAnswers } from "../../utils/BindData";
 
 const MatchGame = () => {
   const [selectedQuestion, setSelectedQuestion] = useState<number | null>(null);
@@ -37,8 +37,6 @@ const MatchGame = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Selciona los pares</Text>
-
       {!gameOver ? (
         <>
           <View style={styles.columns}>
@@ -89,13 +87,11 @@ const MatchGame = () => {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 20,
+    flex: 1,
+    justifyContent: "center",
     alignItems: "center",
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: "bold",
-    marginBottom: 15,
+    padding: 10,
+    backgroundColor: "#F5F5F5",
   },
   columns: {
     flexDirection: "row",

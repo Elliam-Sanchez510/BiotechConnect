@@ -6,7 +6,6 @@ import Games from "../screens/Games";
 import BottomTabs from "./BottomTabs";
 import Bind from "../Bind";
 
-
 const Stack = createNativeStackNavigator();
 
 const MainStack = () => {
