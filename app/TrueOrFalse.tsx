@@ -1,7 +1,7 @@
 import Instructions from "@/app/screens/trueOrFalse/Instructions";
 import React, { useState } from "react";
 import { View, Text, StyleSheet, Button, ScrollView } from "react-native";
-import trueOrFalseData from "./screens/trueOrFalse/TrueOrFalseData";
+import trueOrFalseData from "./utils/TrueOrFalseData";
 
 const TrueOrFalseGame = (): JSX.Element => {
   const [gameStarted, setGameStarted] = useState(false);

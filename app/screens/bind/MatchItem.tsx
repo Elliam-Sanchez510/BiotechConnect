@@ -51,9 +51,11 @@ const styles = StyleSheet.create({
     marginHorizontal: 5, // Espaciado horizontal entre elementos
   },
   content: {
-    flexDirection: "row", // Alinea el contenido interno en fila
-    justifyContent: "center", // Centra horizontalmente
-    alignItems: "center", // Centra verticalmente
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    flex: 1,
+    backgroundColor: "transparent",
   },
   selected: {
     backgroundColor: "#FFEB3B", // Amarillo suave para el estado seleccionado
@@ -64,10 +66,8 @@ const styles = StyleSheet.create({
     borderColor: "#388E3C",
   },
   text: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "bold",
-    color: "#424242",
-    textAlign: "center",
   },
   matchedText: {
     color: "#FFFFFF", // Texto blanco para el estado emparejado
