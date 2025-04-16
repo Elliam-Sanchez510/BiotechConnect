@@ -1,7 +1,10 @@
 import { questions } from "@/app/utils/dataSelections";
 import QuestionCard from "@/app/screens/QuestionCard";
-import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
+import { useState } from "react";
+import StartScreen from "./screens/MultipleSelection/StartScreen";
+import ProgressBar from "./screens/MultipleSelection/ProgressBar";
+import AnswerFeedback from "./screens/MultipleSelection/CorrectAnswer";
 
 function getRandomQuestions(arr: typeof questions, count: number) {
   const shuffled = [...arr].sort(() => 0.5 - Math.random());
@@ -9,11 +12,16 @@ function getRandomQuestions(arr: typeof questions, count: number) {
 }
 
 const MultipleSelection = (): JSX.Element => {
+  const [gameStarted, setGameStarted] = useState(false);
   const [shuffledQuestions] = useState(() => getRandomQuestions(questions, 10));
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isFinished, setIsFinished] = useState(false);
   const [score, setScore] = useState(0);
+
+  const handleStartGame = () => {
+    setGameStarted(true);
+  };
 
   const handleAnswer = (option: string) => {
     setSelectedOption(option);
@@ -22,7 +30,7 @@ const MultipleSelection = (): JSX.Element => {
     }
   };
 
-  const handleNextQuestion = () => {
+  const handleContinue = () => {
     if (currentQuestion < shuffledQuestions.length - 1) {
       setCurrentQuestion(currentQuestion + 1);
       setSelectedOption(null);
@@ -30,6 +38,13 @@ const MultipleSelection = (): JSX.Element => {
       setIsFinished(true);
     }
   };
+
+  const isCorrect = selectedOption === shuffledQuestions[currentQuestion].correctAnswer;
+  const isLastQuestion = currentQuestion === shuffledQuestions.length - 1;
+
+  if (!gameStarted) {
+    return <StartScreen onStart={handleStartGame} />;
+  }
 
   return (
     <View style={styles.container}>
@@ -42,6 +57,11 @@ const MultipleSelection = (): JSX.Element => {
         </View>
       ) : (
         <>
+          <ProgressBar
+            current={currentQuestion + 1}
+            total={shuffledQuestions.length}
+          />
+
           <QuestionCard
             question={shuffledQuestions[currentQuestion].question}
             options={shuffledQuestions[currentQuestion].options}
@@ -49,18 +69,14 @@ const MultipleSelection = (): JSX.Element => {
             selectedOption={selectedOption}
             onSelect={handleAnswer}
           />
+
           {selectedOption && (
-            <TouchableOpacity
-              style={[
-                styles.nextButton,
-                selectedOption ===
-                shuffledQuestions[currentQuestion].correctAnswer
-                  ? styles.correctButton
-                  : styles.incorrectButton,
-              ]}
-              onPress={handleNextQuestion}>
-              <Text style={styles.nextButtonText}>Siguiente pregunta</Text>
-            </TouchableOpacity>
+            <AnswerFeedback
+              isCorrect={isCorrect}
+              correctAnswer={shuffledQuestions[currentQuestion].correctAnswer}
+              onContinue={handleContinue}
+              isLastQuestion={isLastQuestion}
+            />
           )}
         </>
       )}
@@ -71,37 +87,32 @@ const MultipleSelection = (): JSX.Element => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#f5f5f5",
-    padding: 20,
-  },
-  nextButton: {
-    padding: 15,
-    borderRadius: 10,
-    marginTop: 20,
-    width: "80%",
-    alignItems: "center",
-  },
-  correctButton: {
-    backgroundColor: "#4CAF50", // Verde para respuestas correctas
-  },
-  incorrectButton: {
-    backgroundColor: "#F44336", // Rojo para respuestas incorrectas
-  },
-  nextButtonText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "bold",
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    backgroundColor: '#f5f5f5',
+    paddingTop: 20,
   },
   resultContainer: {
-    alignItems: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+    padding: 20,
+    backgroundColor: '#fff',
+    borderRadius: 10,
+    width: '90%',
+    marginTop: '30%',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 3,
   },
   resultText: {
     fontSize: 20,
-    fontWeight: "bold",
-    marginBottom: 10,
-    textAlign: "center",
+    fontWeight: 'bold',
+    marginBottom: 15,
+    textAlign: 'center',
+    color: '#333',
   },
 });
 

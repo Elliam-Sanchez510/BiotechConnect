@@ -7,7 +7,7 @@ interface GameCardProps {
   description: string;
   icon: JSX.Element;
   onPress: () => void;
-  progress?: number; // Progreso opcional (0-100)
+  progress?: number;
 }
 
 const GameCard: React.FC<GameCardProps> = ({
@@ -21,7 +21,7 @@ const GameCard: React.FC<GameCardProps> = ({
     <TouchableOpacity
       style={styles.gameCard}
       onPress={onPress}
-      activeOpacity={0.8} // Efecto de opacidad al presionar
+      activeOpacity={0.8}
     >
       <View style={styles.gameContent}>
         <View style={styles.iconContainer}>{icon}</View>
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 5,
     borderWidth: 1,
-    borderColor: "#E0E0E0", // Borde sutil para resaltar la tarjeta
+    borderColor: "#E0E0E0",
   },
   gameContent: {
     flexDirection: "row",
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: "#E8F5E9", // Fondo verde claro para el ícono
+    backgroundColor: "#E8F5E9",
     justifyContent: "center",
     alignItems: "center",
     marginRight: 15,
@@ -75,12 +75,12 @@ const styles = StyleSheet.create({
   gameTitle: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#1b5e20", // Verde oscuro
+    color: "#1b5e20",
     marginBottom: 5,
   },
   gameDescription: {
     fontSize: 14,
-    color: "#6C757D", // Gris para el texto secundario
+    color: "#6C757D",
     flexWrap: "wrap",
     marginBottom: 10,
   },
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     height: "100%",
-    backgroundColor: "#4CAF50", // Verde para el progreso
+    backgroundColor: "#4CAF50",
   },
 });
 
