@@ -1,66 +1,89 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet, Image } from "react-native";
+import { View, Text, TouchableOpacity, Image, StyleSheet } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { Ionicons } from "@expo/vector-icons";
 
 export default function WelcomeScreen({ navigation }: { navigation: any }) {
   return (
-    <View style={styles.container}>
-      <View style={styles.overlay}>
-        <Text style={styles.title}>🌿 ¡Bienvenido a BiotechConnect! 🌱</Text>
+    <LinearGradient colors={["#4CAF50", "#2196F3"]} style={styles.container}>
+      <View style={styles.img}>
+        <Image
+          source={require("../../assets/icon/book.png")}
+          style={styles.image}
+          resizeMode="contain"
+        />
+      </View>
+      <View style={styles.content}>
+        <Text style={styles.title}>Bienvenido a Biotech Connect</Text>
         <Text style={styles.subtitle}>
-          Explora el fascinante mundo de la biotecnología con nosotros.
+          Cerrando la brecha entre la biotecnología y la innovación. Explora,
+          aprende y conéctate fácilmente.
         </Text>
+        <Text style={styles.subtitle}>
+          Tu viaje al mundo de la biotecnología comienza aquí.
+        </Text>
+
         <TouchableOpacity
           style={styles.button}
           onPress={() => navigation.navigate("Login")}>
-          <Text style={styles.buttonText}>Continuar</Text>
+          <Text style={styles.buttonText}>Comenzar</Text>
+          <Ionicons
+            name="arrow-forward-circle"
+            size={24}
+            color="#2196F3"
+            style={{ marginLeft: 10 }}
+          />
         </TouchableOpacity>
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: "space-between",
+  },
+  content: {
+    alignItems: "baseline",
+    marginLeft: 20,
+  },
+  img: {
+    alignItems: "center",
     justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#f4f8f2",
+    marginTop: 60,
   },
-  background: {
-    position: "absolute",
-    width: "100%",
-    height: "100%",
-    resizeMode: "cover",
-  },
-  overlay: {
-    backgroundColor: "rgba(45, 106, 79, 0.8)",
-    padding: 20,
-    borderRadius: 15,
-    alignItems: "center",
-    width: "85%",
+  image: {
+    width: 250,
+    height: 250,
   },
   title: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: "bold",
-    color: "#ffffff",
-    textAlign: "center",
-    marginBottom: 10,
+    color: "#fff",
   },
   subtitle: {
-    fontSize: 18,
-    color: "#e0ecf0",
-    textAlign: "center",
-    marginBottom: 20,
+    fontSize: 16,
+    color: "#f0f0f0",
+    marginBottom: 50,
   },
   button: {
-    backgroundColor: "#c2eeff",
-    paddingVertical: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
+    paddingVertical: 14,
     paddingHorizontal: 30,
-    borderRadius: 10,
+    borderRadius: 30,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    elevation: 6,
+    marginBottom: 100,
   },
   buttonText: {
-    color: "#0e6f90",
     fontSize: 18,
     fontWeight: "bold",
+    color: "#2196F3",
   },
 });

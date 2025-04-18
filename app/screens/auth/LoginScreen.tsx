@@ -5,9 +5,13 @@ import {
   TextInput,
   TouchableOpacity,
   StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
 import { loginUser } from "../../utils/auth";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { LinearGradient } from "expo-linear-gradient";
+import FontAwesome from "@expo/vector-icons/FontAwesome";
 
 export default function LoginScreen({ navigation }: { navigation: any }) {
   const [usernameOrEmail, setUsernameOrEmail] = useState("");
@@ -36,79 +40,157 @@ export default function LoginScreen({ navigation }: { navigation: any }) {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>🌿 Iniciar Sesión</Text>
-      <TextInput
-        style={styles.input}
-        placeholder="Usuario o Correo Electrónico"
-        placeholderTextColor="#6c757d"
-        value={usernameOrEmail}
-        onChangeText={setUsernameOrEmail}
-      />
-      <TextInput
-        style={styles.input}
-        placeholder="Contraseña"
-        placeholderTextColor="#6c757d"
-        secureTextEntry
-        value={password}
-        onChangeText={setPassword}
-      />
-      <TouchableOpacity style={styles.button} onPress={handleLogin}>
-        <Text style={styles.buttonText}>Iniciar Sesión</Text>
-      </TouchableOpacity>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <Text style={styles.title}>Hola de nuevo!</Text>
+      <Text style={styles.subtitle}>Inicia sesión en tu cuenta</Text>
+
+      {/* Username */}
+      <View style={styles.inputContainer}>
+        <FontAwesome name="user" size={20} color="#888" style={styles.icon} />
+        <TextInput
+          style={styles.input}
+          placeholder="Usuario o Correo"
+          placeholderTextColor="#999"
+          value={usernameOrEmail}
+          onChangeText={setUsernameOrEmail}
+        />
+      </View>
+
+      {/* Password */}
+      <View style={styles.inputContainer}>
+        <FontAwesome name="lock" size={20} color="#888" style={styles.icon} />
+        <TextInput
+          style={styles.input}
+          placeholder="Contraseña"
+          placeholderTextColor="#999"
+          secureTextEntry
+          value={password}
+          onChangeText={setPassword}
+        />
+      </View>
+
+      <Text style={styles.forgotText}>¿Olvidaste tu contraseña?</Text>
+
+      {/* Sign In button */}
+
+      {/* Register */}
       <TouchableOpacity onPress={() => navigation.navigate("Register")}>
         <Text style={styles.link}>¿No tienes cuenta? Regístrate</Text>
       </TouchableOpacity>
+
+      {/* Error message */}
       {message ? <Text style={styles.message}>{message}</Text> : null}
-    </View>
+
+      <View style={styles.containerBtnSection}>
+        <Text style={styles.buttonText}>Iniciar sesión</Text>
+        <TouchableOpacity onPress={handleLogin} style={styles.buttonWrapper}>
+          <LinearGradient
+            colors={["#4CAF50", "#2196F3"]}
+            start={[0, 0]}
+            end={[1, 1]}
+            style={styles.button}>
+            <FontAwesome
+              name="arrow-right"
+              size={20}
+              color="#fff"
+              style={{ marginLeft: 10 }}
+            />
+          </LinearGradient>
+        </TouchableOpacity>
+      </View>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingHorizontal: 30,
     justifyContent: "center",
-    padding: 20,
-    backgroundColor: "#f4f8f2",
+    backgroundColor: "#fff",
   },
   title: {
-    fontSize: 26,
-    fontWeight: "bold",
-    marginBottom: 20,
+    fontSize: 36,
+    fontWeight: "700",
+    color: "#333",
     textAlign: "center",
-    color: "#2d6a4f",
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#888",
+    textAlign: "center",
+    marginBottom: 30,
+  },
+  inputContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
+    borderRadius: 30,
+    paddingHorizontal: 20,
+    marginBottom: 15,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+  icon: {
+    marginRight: 10,
   },
   input: {
-    borderWidth: 1,
-    borderColor: "#6c757d",
-    borderRadius: 10,
-    padding: 12,
-    marginBottom: 16,
-    backgroundColor: "#ffffff",
+    flex: 1,
+    height: 50,
     fontSize: 16,
+    color: "#333",
+  },
+  forgotText: {
+    textAlign: "right",
+    color: "#888",
+    marginBottom: 30,
+    fontSize: 14,
+  },
+  containerBtnSection: {
+    marginTop: "30%",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+  },
+
+  buttonWrapper: {
+    borderRadius: 30,
+    overflow: "hidden",
   },
   button: {
-    backgroundColor: "#2d6a4f",
-    padding: 15,
-    borderRadius: 10,
+    display: "flex",
+    justifyContent: "center",
     alignItems: "center",
-    marginBottom: 10,
+    padding: 10,
+    paddingLeft: 15,
+    paddingRight: 20,
+    borderRadius: 30,
   },
   buttonText: {
-    color: "#ffffff",
-    fontSize: 18,
+    color: "#333",
+    fontSize: 20,
     fontWeight: "bold",
+    marginRight: 10,
   },
   link: {
-    color: "#1b4332",
-    fontSize: 16,
     textAlign: "center",
+    color: "#6c63ff",
+    fontSize: 16,
+    marginTop: 10,
     textDecorationLine: "underline",
   },
   message: {
-    marginTop: 16,
     textAlign: "center",
-    color: "#d90429",
+    color: "#d9534f",
+    marginTop: 20,
     fontSize: 16,
   },
 });
