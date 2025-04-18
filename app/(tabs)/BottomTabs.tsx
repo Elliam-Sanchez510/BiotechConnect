@@ -1,12 +1,12 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-
+import { View } from "react-native";
 import Home from "../screens/Home";
 import Games from "../screens/Games";
 import Books from "../screens/Books";
-import Videos from "../screens/Videos";
 import Profile from "../screens/Profile";
-import { Entypo } from "@expo/vector-icons";
+import Videos from "../screens/Videos";
+import { AntDesign, Entypo, FontAwesome6 } from "@expo/vector-icons";
 import { StyleSheet } from "react-native";
 
 const Tab = createBottomTabNavigator();
@@ -20,7 +20,6 @@ const BottomTabs = () => {
         tabBarStyle: styles.tabBarStyle,
         tabBarShowLabel: false,
         headerShown: true,
-
         tabBarHideOnKeyboard: true,
       }}>
       <Tab.Screen
@@ -28,23 +27,13 @@ const BottomTabs = () => {
         component={Home}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Entypo name="home" size={size + 6} color={color} />
+            <Entypo name="home" size={size} color={color} />
           ),
           tabBarLabel: "Inicio",
           headerShown: false,
         }}
       />
-      <Tab.Screen
-        name="Juegos"
-        component={Games}
-        options={{
-          tabBarIcon: ({ color, size }) => (
-            <Entypo name="game-controller" size={size} color={color} />
-          ),
-          tabBarLabel: "Mis Juegos",
-          headerShown: false,
-        }}
-      />
+
       <Tab.Screen
         name="Libros"
         component={Books}
@@ -57,11 +46,41 @@ const BottomTabs = () => {
         }}
       />
       <Tab.Screen
+        name="Juegos"
+        component={Games}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <View
+              style={{
+                backgroundColor: "#38845A",
+                borderRadius: 50,
+                width: 60,
+                height: 60,
+                justifyContent: "center",
+                alignItems: "center",
+                position: "absolute",
+                top: -30,
+                shadowColor: "#000",
+                shadowOffset: { width: 0, height: 2 },
+                shadowOpacity: 0.25,
+                shadowRadius: 3.84,
+                elevation: 5,
+              }}>
+              <Entypo name="game-controller" size={size} color="#fff" />
+            </View>
+          ),
+          tabBarLabel: "Mis Juegos",
+          headerShown: false,
+        }}
+      />
+      <Tab.Screen
         name="Videos"
         component={Videos}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Entypo name="video" size={size} color={color} />
+            <View style={{}}>
+              <AntDesign name="youtube" size={size} color={color} />
+            </View>
           ),
           tabBarLabel: "Videos",
           headerShown: false,
@@ -72,7 +91,7 @@ const BottomTabs = () => {
         component={Profile}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Entypo name="user" size={size} color={color} />
+            <FontAwesome6 name="user-large" size={size} color={color} />
           ),
           tabBarLabel: "Perfil",
           headerShown: false,
@@ -86,8 +105,8 @@ export default BottomTabs;
 
 const styles = StyleSheet.create({
   tabBarStyle: {
-    borderTopWidth: 0,
     elevation: 10,
+    backgroundColor: "#fff",
     shadowColor: "#000",
     shadowOpacity: 0.2,
     shadowOffset: {
@@ -95,9 +114,13 @@ const styles = StyleSheet.create({
       height: 10,
     },
     shadowRadius: 10,
-    paddingBottom: 5,
+    marginBottom: 10,
+    marginHorizontal: 10,
+    borderRadius: 20,
+    paddingTop: 5,
     height: 60,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 });

@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   containerBtnSection: {
-    marginTop: "30%",
+    marginTop: "20%",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "flex-end",
