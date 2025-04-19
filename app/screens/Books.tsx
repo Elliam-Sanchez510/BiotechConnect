@@ -1,152 +1,141 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, Alert } from 'react-native';
-import * as DocumentPicker from 'expo-document-picker';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { UploadButton } from './books/UploadButton';
-import { EmptyState } from './books/EmptyState';
-import { PdfCard } from './books/PdfCard';
+import React, { useState } from "react";
+import {
+  Image,
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  StyleSheet,
+} from "react-native";
+import { WebView } from "react-native-webview";
 
-type PdfFile = {
-  id: string;
-  name: string;
-  uri: string;
-  size?: number;
-  uploadDate: number;
-};
+const driveLinks = [
+  {
+    id: "1",
+    title: "Libro 1: Introducción a la Biotecnología",
+    uri: "https://drive.google.com/file/d/1HTBohmwh0BZMaxmNRUVfuEIdtxevrNra/preview",
+    cover: require("../../assets/images/book3.png"), // Imagen local
+  },
+  {
+    id: "2",
+    title: "Libro 2: Genética Básica",
+    uri: "https://drive.google.com/file/d/1oUkmSWFxhJevKX1OvpnU9eRoLDwbrIoK/preview",
+    cover: require("../../assets/images/book2.png"), // Imagen local
+  },
+  {
+    id: "3",
+    title: "Libro 3: Biología Molecular",
+    uri: "https://drive.google.com/file/d/1XSIfBN_opNZs1ISQul8mdYmwMyWr2qRH/preview",
+    cover: require("../../assets/images/book1.png"), // Imagen local
+  },
+];
 
-export function Books() {
-  const [pdfList, setPdfList] = useState<PdfFile[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+const Books = () => {
+  const [selectedBookUri, setSelectedBookUri] = useState<string | null>(null);
 
-  useEffect(() => {
-    const loadPdfs = async () => {
-      try {
-        const keys = await AsyncStorage.getAllKeys();
-        const pdfKeys = keys.filter(key => key.startsWith('pdf_'));
-        const storedPdfs = await AsyncStorage.multiGet(pdfKeys);
-
-        const pdfs = storedPdfs
-          .map(([key, value]) => {
-            if (!value) return null;
-            try {
-              const parsed = JSON.parse(value);
-              return { ...parsed, id: key };
-            } catch (error) {
-              console.error('Error parsing PDF data:', error);
-              return null;
-            }
-          })
-          .filter((pdf): pdf is PdfFile => pdf !== null)
-          .sort((a, b) => b.uploadDate - a.uploadDate);
-
-        setPdfList(pdfs);
-      } catch (error) {
-        console.error('Error loading PDFs:', error);
-        Alert.alert('Error', 'No se pudieron cargar los PDFs guardados');
-      }
-    };
-
-    loadPdfs();
-  }, []);
-
-  const selectPdf = async () => {
-    setIsLoading(true);
-    try {
-      const result = await DocumentPicker.getDocumentAsync({
-        type: 'application/pdf',
-        copyToCacheDirectory: true,
-        multiple: false,
-      });
-
-      if (!result.canceled && result.assets && result.assets.length > 0) {
-        const file = result.assets[0];
-        const pdfId = `pdf_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-        const pdfData: PdfFile = {
-          id: pdfId,
-          name: file.name || 'documento_sin_nombre.pdf',
-          uri: file.uri,
-          size: file.size,
-          uploadDate: Date.now(),
-        };
-
-        await AsyncStorage.setItem(pdfId, JSON.stringify(pdfData));
-        setPdfList(prev => [pdfData, ...prev]);
-        Alert.alert('Éxito', `"${pdfData.name}" se ha guardado correctamente`);
-      }
-    } catch (error) {
-      console.error('Error:', error);
-      Alert.alert('Error', 'No se pudo subir el PDF');
-    } finally {
-      setIsLoading(false);
-    }
+  const openBook = (bookUri: string) => {
+    setSelectedBookUri(bookUri); // Establece el URI del libro seleccionado
   };
 
-  const deletePdf = async (id: string) => {
-    try {
-      await AsyncStorage.removeItem(id);
-      setPdfList(prev => prev.filter(pdf => pdf.id !== id));
-      Alert.alert('PDF eliminado', 'El archivo se ha eliminado correctamente');
-    } catch (error) {
-      console.error('Error:', error);
-      Alert.alert('Error', 'No se pudo eliminar el PDF');
-    }
+  const closeBook = () => {
+    setSelectedBookUri(null); // Cierra el visor de PDF
   };
 
-  const formatFileSize = (bytes?: number): string => {
-    if (!bytes || bytes === 0) return '0 bytes';
-    const sizes = ['bytes', 'KB', 'MB', 'GB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(1024));
-    return `${parseFloat((bytes / Math.pow(1024, i)).toFixed(2))} ${sizes[i]}`;
-  };
+  const renderBookCard = ({ item }: { item: (typeof driveLinks)[0] }) => (
+    <TouchableOpacity style={styles.card} onPress={() => openBook(item.uri)}>
+      <Image source={item.cover} style={styles.cover} />
+      <View style={styles.cardContent}>
+        <Text style={styles.cardTitle}>{item.title}</Text>
+      </View>
+    </TouchableOpacity>
+  );
 
-  const formatDate = (timestamp: number): string => {
-    return new Date(timestamp).toLocaleString(undefined, {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
+  if (selectedBookUri) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.header}>Visor de PDF</Text>
+        <WebView
+          source={{
+            uri: selectedBookUri,
+          }}
+          style={styles.webview}
+        />
+        <TouchableOpacity style={styles.closeButton} onPress={closeBook}>
+          <Text style={styles.closeButtonText}>Cerrar</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Gestor de Documentos PDF</Text>
-      <UploadButton isLoading={isLoading} onPress={selectPdf} />
-      <ScrollView style={styles.scrollContainer}>
-        {pdfList.length === 0 ? (
-          <EmptyState />
-        ) : (
-          pdfList.map(pdf => (
-            <PdfCard
-              key={pdf.id}
-              pdf={pdf}
-              onDelete={deletePdf}
-              formatDate={formatDate}
-              formatFileSize={formatFileSize}
-            />
-          ))
-        )}
-      </ScrollView>
+      <Text style={styles.header}>Biblioteca de Libros</Text>
+      <FlatList
+        data={driveLinks}
+        keyExtractor={(item) => item.id}
+        renderItem={renderBookCard}
+        contentContainerStyle={styles.list}
+      />
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#f8fafc",
     padding: 16,
-    backgroundColor: '#f8fafc',
   },
-  title: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#1e293b',
+  header: {
+    marginTop: 20,
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "#1e293b",
     marginBottom: 20,
-    textAlign: 'center',
+    textAlign: "center",
   },
-  scrollContainer: {
+  list: {
+    paddingBottom: 16,
+  },
+  card: {
+    backgroundColor: "#ffffff",
+    borderRadius: 10,
+
+    marginBottom: 16,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  cardTitle: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#1e293b",
+  },
+  webview: {
     flex: 1,
+    marginBottom: 16,
+  },
+  closeButton: {
+    backgroundColor: "#ff5252",
+    padding: 10,
+    borderRadius: 5,
+    alignItems: "center",
+    marginTop: 10,
+  },
+  closeButtonText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+  cover: {
+    width: "100%",
+    height: 180,
+    borderRadius: 10,
+  },
+  cardContent: {
+    padding: 12,
   },
 });
 
