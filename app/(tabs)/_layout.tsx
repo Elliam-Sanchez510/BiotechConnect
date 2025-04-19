@@ -12,6 +12,7 @@ import ActivityCenter from "../setting/ActivityCenter";
 import Saved from "../setting/Saved";
 import DarkMode from "../setting/DarkMode";
 import Security from "../setting/Security";
+import PdfReader from "../screens/PdfReader";
 
 const Stack = createStackNavigator();
 
@@ -30,6 +31,7 @@ export default function App() {
       <Stack.Screen name="ShareProfile" component={ShareProfile} />
       <Stack.Screen name="ActivityCenter" component={ActivityCenter} />
       <Stack.Screen name="Saved" component={Saved} />
+      <Stack.Screen name="PdfReader" component={PdfReader} />
       <Stack.Screen name="DarkMode" component={DarkMode} />
     </Stack.Navigator>
   );

@@ -79,7 +79,7 @@ const BottomTabs = () => {
         options={{
           tabBarIcon: ({ color, size }) => (
             <View style={{}}>
-              <AntDesign name="youtube" size={size} color={color} />
+              <AntDesign name="youtube" size={size + 5} color={color} />
             </View>
           ),
           tabBarLabel: "Videos",

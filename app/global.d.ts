@@ -1,13 +1,20 @@
-declare module "expo-linear-gradient" {
-  import { ComponentType } from "react";
-  import { ViewProps } from "react-native";
+declare module "react-native-pdf" {
+  import { Component } from "react";
+  import { StyleProp, ViewStyle } from "react-native";
 
-  export const LinearGradient: ComponentType<
-    ViewProps & {
-      colors: string[];
-      start?: [number, number];
-      end?: [number, number];
-      locations?: number[];
-    }
-  >;
+  interface PdfProps {
+    source: { uri: string } | { uri: string; cache?: boolean } | number;
+    page?: number;
+    scale?: number;
+    horizontal?: boolean;
+    spacing?: number;
+    password?: string;
+    style?: StyleProp<ViewStyle>;
+    onLoadComplete?: (numberOfPages: number, filePath: string) => void;
+    onPageChanged?: (page: number, numberOfPages: number) => void;
+    onError?: (error: any) => void;
+    onPressLink?: (uri: string) => void;
+  }
+
+  export default class Pdf extends Component<PdfProps> {}
 }
