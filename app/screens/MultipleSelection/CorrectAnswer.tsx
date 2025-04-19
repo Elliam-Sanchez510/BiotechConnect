@@ -7,6 +7,10 @@ interface AnswerFeedbackProps {
     correctAnswer: string;
     onContinue: () => void;
     isLastQuestion: boolean;
+    showContinue?: boolean;
+    isReviewMode?: boolean;
+    remainingQuestions?: number;
+    isReviewComplete?: boolean;
 }
 
 const correctMessages = [
@@ -20,8 +24,18 @@ const correctMessages = [
     "¡Maravilloso!"
 ];
 
-const getRandomMessage = () => {
-    return correctMessages[Math.floor(Math.random() * correctMessages.length)];
+const reviewMessages = [
+    "¡Lo tienes ahora!",
+    "¡Así se aprende!",
+    "¡Vas mejorando!",
+    "¡Correcto esta vez!",
+    "¡Ahora sí!",
+    "¡Aprendiste de tu error!"
+];
+
+const getRandomMessage = (isReview: boolean) => {
+    const messages = isReview ? reviewMessages : correctMessages;
+    return messages[Math.floor(Math.random() * messages.length)];
 };
 
 const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
@@ -29,39 +43,92 @@ const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
     correctAnswer,
     onContinue,
     isLastQuestion,
+    showContinue = true,
+    isReviewMode = false,
+    remainingQuestions = 0,
+    isReviewComplete = false
 }) => {
-    const [congratMessage] = useState(getRandomMessage());
+    const [feedbackMessage] = useState(getRandomMessage(isReviewMode));
 
     return (
         <View style={styles.container}>
-            <TouchableOpacity
-                style={[
-                    styles.mainButton,
-                    isCorrect ? styles.correctButton : styles.incorrectButton
-                ]}
-                onPress={onContinue}
-            >
-                <Text style={styles.mainButtonText}>
-                    {isLastQuestion ? "Ver resultados" : (isCorrect ? "Siguiente" : "OK")}
-                </Text>
-            </TouchableOpacity>
+            {showContinue && (
+                <TouchableOpacity
+                    style={[
+                        styles.mainButton,
+                        isCorrect ? styles.correctButton : styles.incorrectButton,
+                        isReviewMode && isCorrect && { backgroundColor: '#FFC107' },
+                        isReviewComplete && { backgroundColor: '#4CAF50' }
+                    ]}
+                    onPress={onContinue}
+                >
+                    <Text style={styles.mainButtonText}>
+                        {isReviewComplete
+                            ? "¡Nivel Completado!"
+                            : isReviewMode
+                                ? (isCorrect
+                                    ? (remainingQuestions === 0
+                                        ? "¡Completar Nivel!"
+                                        : "Siguiente Pregunta")
+                                    : "Intentar de nuevo")
+                                : (isLastQuestion
+                                    ? "Ver resultados"
+                                    : (isCorrect ? "Siguiente" : "OK"))
+                        }
+                    </Text>
+                </TouchableOpacity>
+            )}
 
             <View style={[
                 styles.feedbackMessage,
-                isCorrect ? styles.correctMessage : styles.incorrectMessage
+                isCorrect ? styles.correctMessage : styles.incorrectMessage,
+                !showContinue && { marginTop: 0 },
+                isReviewMode && isCorrect && {
+                    backgroundColor: '#FFF8E1',
+                    borderLeftColor: '#FFC107'
+                },
+                isReviewComplete && {
+                    backgroundColor: '#E8F5E9',
+                    borderLeftColor: '#4CAF50'
+                }
             ]}>
-                {isCorrect ? (
+                {isReviewComplete ? (
                     <>
-                        <Ionicons name="checkmark-circle" size={24} color="#4CAF50" style={styles.icon} />
+                        <Ionicons
+                            name="checkmark-done-circle"
+                            size={24}
+                            color="#4CAF50"
+                            style={styles.icon}
+                        />
                         <Text style={styles.feedbackText}>
-                            {congratMessage}
+                            ¡Has completado todas las preguntas de repaso!
+                        </Text>
+                    </>
+                ) : isCorrect ? (
+                    <>
+                        <Ionicons
+                            name="checkmark-circle"
+                            size={24}
+                            color={isReviewMode ? "#FFC107" : "#4CAF50"}
+                            style={styles.icon}
+                        />
+                        <Text style={styles.feedbackText}>
+                            {feedbackMessage}
+                            {isReviewMode && remainingQuestions > 0 && (
+                                <Text style={styles.reviewText}> ({remainingQuestions} restantes)</Text>
+                            )}
                         </Text>
                     </>
                 ) : (
                     <>
-                        <MaterialIcons name="error-outline" size={24} color="#D32F2F" style={styles.icon} />
+                        <MaterialIcons
+                            name="error-outline"
+                            size={24}
+                            color="#D32F2F"
+                            style={styles.icon}
+                        />
                         <Text style={styles.feedbackText}>
-                            La respuesta correcta era: <Text style={styles.correctAnswer}>{correctAnswer}</Text>
+                            La respuesta correcta es: <Text style={styles.correctAnswer}>{correctAnswer}</Text>
                         </Text>
                     </>
                 )}
@@ -121,6 +188,10 @@ const styles = StyleSheet.create({
     correctAnswer: {
         fontWeight: 'bold',
         color: '#2E7D32',
+    },
+    reviewText: {
+        fontStyle: 'italic',
+        color: '#FF9800',
     },
 });
 

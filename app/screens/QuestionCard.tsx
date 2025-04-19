@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 
 interface QuestionCardProps {
@@ -7,6 +7,9 @@ interface QuestionCardProps {
   correctAnswer: string;
   selectedOption: string | null;
   onSelect: (option: string) => void;
+  isReviewMode?: boolean;
+  isCorrect?: boolean;
+  disabled?: boolean;  // Agregar esta línea para que la propiedad disabled sea aceptada
 }
 
 const QuestionCard: React.FC<QuestionCardProps> = ({
@@ -15,27 +18,37 @@ const QuestionCard: React.FC<QuestionCardProps> = ({
   correctAnswer,
   selectedOption,
   onSelect,
+  isReviewMode = false,
+  isCorrect = false,
+  disabled = false, // Definir disabled con valor predeterminado como false
 }) => {
   return (
     <View style={styles.card}>
       <Text style={styles.question}>{question}</Text>
-      {options.map((option, index) => (
-        <TouchableOpacity
-          key={index}
-          style={[
-            styles.option,
-            selectedOption === option && {
-              backgroundColor: option === correctAnswer ? "green" : "red",
-            },
-          ]}
-          onPress={() => onSelect(option)}
-          disabled={selectedOption !== null}>
-          <Text style={styles.optionText}>{option}</Text>
-        </TouchableOpacity>
-      ))}
+      {options.map((option, index) => {
+        const isSelected = selectedOption === option;
+        const isCorrectOption = option === correctAnswer;
+
+        return (
+          <TouchableOpacity
+            key={index}
+            style={[
+              styles.option,
+              isSelected && {
+                backgroundColor: isCorrectOption ? "green" : "red",
+              },
+            ]}
+            onPress={() => onSelect(option)}
+            disabled={disabled}  // Aquí usas la propiedad disabled
+          >
+            <Text style={styles.optionText}>{option}</Text>
+          </TouchableOpacity>
+        );
+      })}
     </View>
   );
 };
+
 
 const styles = StyleSheet.create({
   card: {
@@ -66,6 +79,12 @@ const styles = StyleSheet.create({
   optionText: {
     color: "#fff",
     fontSize: 16,
+  },
+  correctAnswerMessage: {
+    marginTop: 10,
+    color: "green",
+    fontWeight: "bold",
+    textAlign: "center",
   },
 });
 
