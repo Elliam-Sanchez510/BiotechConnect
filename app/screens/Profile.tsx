@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Text, View, StyleSheet, ScrollView, Alert } from 'react-native';
+import { Text, View, StyleSheet, ScrollView, Alert, Dimensions } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import ProfileImage from './profile/ProfileImage';
 import StatusIndicator from './profile/StatusIndicator';
 import OptionsList from './profile/OptionsList';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { clearCredentials } from "../utils/auth";
+
+const { width, height } = Dimensions.get('window');
 
 interface ProfileProps {
     navigation: any;
@@ -103,12 +105,20 @@ const styles = StyleSheet.create({
         position: 'relative',
         marginBottom: 20,
         alignItems: 'center',
+        marginTop: height * 0.1,
     },
     username: {
         fontSize: 26,
         fontWeight: '600',
         color: '#2C3E50',
         marginBottom: 10,
+    },
+    profileImage: {
+        width: width * 0.4,
+        height: width * 0.4,
+        borderRadius: (width * 0.4) / 2,
+        borderWidth: 2,
+        borderColor: '#2C3E50',
     },
 });
 
