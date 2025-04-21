@@ -62,6 +62,7 @@ const styles = StyleSheet.create({
     elevation: 3,
     width: "90%",
     marginBottom: 20,
+    alignSelf: "center",
   },
   question: {
     fontSize: 18,

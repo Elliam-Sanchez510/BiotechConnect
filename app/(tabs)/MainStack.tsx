@@ -10,7 +10,15 @@ const Stack = createNativeStackNavigator();
 
 const MainStack = () => {
   return (
-    <Stack.Navigator initialRouteName="Welcome">
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+        animation: "slide_from_right",
+      }}
+
+     initialRouteName="Welcome">
+
+
       <Stack.Screen
         name="Welcome"
         component={WelcomeScreen}

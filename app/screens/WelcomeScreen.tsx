@@ -8,7 +8,8 @@ export default function WelcomeScreen({ navigation }: { navigation: any }) {
     <LinearGradient colors={["#4CAF50", "#2196F3"]} style={styles.container}>
       <View style={styles.img}>
         <Image
-          source={require("../../assets/icon/book.png")}
+        
+          source={require("../../assets/images/logo-biotech.png")}
           style={styles.image}
           resizeMode="contain"
         />
@@ -56,6 +57,7 @@ const styles = StyleSheet.create({
   image: {
     width: 250,
     height: 250,
+    borderRadius: 125, // Ajustado para que sea un círculo
   },
   title: {
     fontSize: 26,
