@@ -1,211 +1,277 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState, useMemo, useEffect } from 'react';
 import {
-  View,
   Text,
+  View,
+  TouchableOpacity,
   StyleSheet,
-  PanResponder,
-  UIManager,
-  findNodeHandle,
-  LayoutRectangle,
-  Alert,
-} from "react-native";
-import { generateWordSearch } from "@/app/utils/wordSearchGenerator";
+  Dimensions,
+  ScrollView,
+} from 'react-native';
 
-const WORDS = ["ADN", "CÉLULA", "GEN", "MITOCONDRIA", "FOTOSÍNTESIS"];
-const SIZE = 12;
+const niveles = [
+  {
+    nombre: 'Nivel 1 - Célula',
+    palabras: ['ADN', 'CELULA', 'GEN', 'MITOCONDRIA', 'FOTOSINTESIS'],
+  },
+  {
+    nombre: 'Nivel 2 - Sistema Nervioso',
+    palabras: ['NEURONA', 'SINAPSIS', 'AXON', 'CEREBRO', 'MEDULA'],
+  },
+  {
+    nombre: 'Nivel 3 - Sistema Circulatorio',
+    palabras: ['CORAZON', 'ARTERIA', 'VENA', 'SANGRE', 'PLAQUETAS'],
+  },
+];
 
-const WordSearchGame = () => {
-  const [grid, setGrid] = useState<string[][]>([]);
-  const [selectedCells, setSelectedCells] = useState<Set<string>>(new Set());
-  const [foundWords, setFoundWords] = useState<string[]>([]);
-  const cellRefs = useRef<Array<View | null>>([]);
-  const cellLayouts = useRef<Array<LayoutRectangle>>([]);
+const generarSopa = (palabras: string[]) => {
+  const filas = 12;
+  const columnas = 12;
+  const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const sopa: string[][] = Array.from({ length: filas }, () =>
+    Array.from({ length: columnas }, () => letras[Math.floor(Math.random() * letras.length)]),
+  );
+
+  const posicionesUsadas: Set<string> = new Set();
+
+  const insertarPalabra = (palabra: string) => {
+    const direccion = Math.random() < 0.5 ? 'H' : 'V';
+    const largo = palabra.length;
+
+    let fila = 0;
+    let columna = 0;
+    let colocada = false;
+
+    for (let intentos = 0; intentos < 100 && !colocada; intentos++) {
+      fila = Math.floor(Math.random() * (direccion === 'H' ? filas : filas - largo));
+      columna = Math.floor(Math.random() * (direccion === 'V' ? columnas : columnas - largo));
+
+      let espacioDisponible = true;
+
+      for (let i = 0; i < largo; i++) {
+        const f = direccion === 'H' ? fila : fila + i;
+        const c = direccion === 'H' ? columna + i : columna;
+        if (posicionesUsadas.has(`${f},${c}`)) {
+          espacioDisponible = false;
+          break;
+        }
+      }
+
+      if (espacioDisponible) {
+        for (let i = 0; i < largo; i++) {
+          const f = direccion === 'H' ? fila : fila + i;
+          const c = direccion === 'H' ? columna + i : columna;
+          sopa[f][c] = palabra[i];
+          posicionesUsadas.add(`${f},${c}`);
+        }
+        colocada = true;
+      }
+    }
+  };
+
+  palabras.forEach(insertarPalabra);
+  return sopa;
+};
+
+export default function SopaDeLetras() {
+  const [nivelActual, setNivelActual] = useState(0);
+  const palabrasObjetivo = niveles[nivelActual].palabras;
+  const [seleccion, setSeleccion] = useState<{ fila: number; columna: number }[]>([]);
+  const [palabrasEncontradas, setPalabrasEncontradas] = useState<string[]>([]);
+  const [coordenadasCorrectas, setCoordenadasCorrectas] = useState<{ fila: number; columna: number }[]>([]);
+  const sopa = useMemo(() => generarSopa(palabrasObjetivo), [nivelActual]);
+
+  const manejarSeleccion = (fila: number, columna: number) => {
+    const yaCorrecta = coordenadasCorrectas.some(
+      coord => coord.fila === fila && coord.columna === columna,
+    );
+    if (yaCorrecta) return;
+
+    const yaSeleccionada = seleccion.find(sel => sel.fila === fila && sel.columna === columna);
+    if (yaSeleccionada) {
+      setSeleccion(seleccion.filter(sel => !(sel.fila === fila && sel.columna === columna)));
+    } else {
+      setSeleccion([...seleccion, { fila, columna }]);
+    }
+  };
+
+  const comprobarSeleccion = () => {
+    const letrasSeleccionadas = seleccion.map(sel => sopa[sel.fila][sel.columna]);
+    const palabraFormada = letrasSeleccionadas.join('');
+    const palabraFormadaInversa = letrasSeleccionadas.slice().reverse().join('');
+
+    const encontrada = palabrasObjetivo.find(
+      p =>
+        (p === palabraFormada || p === palabraFormadaInversa) &&
+        !palabrasEncontradas.includes(p),
+    );
+
+    if (encontrada) {
+      setPalabrasEncontradas([...palabrasEncontradas, encontrada]);
+      setCoordenadasCorrectas([...coordenadasCorrectas, ...seleccion]);
+    }
+
+    setSeleccion([]);
+  };
 
   useEffect(() => {
-    setGrid(generateWordSearch(WORDS, SIZE));
-  }, []);
+    if (palabrasEncontradas.length === palabrasObjetivo.length) {
+      // Eliminar el Alert que antes mostraba el mensaje de "Pasando al siguiente nivel"
+    }
+  }, [palabrasEncontradas]);
 
-  const panResponder = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onPanResponderGrant: (evt) =>
-        handleTouch(evt.nativeEvent.pageX, evt.nativeEvent.pageY),
-      onPanResponderMove: (evt) =>
-        handleTouch(evt.nativeEvent.pageX, evt.nativeEvent.pageY),
-      onPanResponderRelease: () => {
-        validateWord(); // Validar la palabra al soltar el dedo
-        setSelectedCells(new Set()); // Reiniciar las celdas seleccionadas
-      },
-    })
-  ).current;
-
-  const handleTouch = (x: number, y: number) => {
-    cellLayouts.current.forEach((layout, index) => {
-      const row = Math.floor(index / SIZE);
-      const col = index % SIZE;
-      const key = `${row}-${col}`;
-
-      if (
-        x >= layout.x &&
-        x <= layout.x + layout.width &&
-        y >= layout.y &&
-        y <= layout.y + layout.height
-      ) {
-        setSelectedCells((prev) => {
-          const newSet = new Set(prev);
-          newSet.add(key); // Agregar la celda al conjunto
-          return newSet;
-        });
-      }
-    });
+  const siguienteNivel = () => {
+    setNivelActual(nivelActual + 1);
+    setSeleccion([]);
+    setPalabrasEncontradas([]);
+    setCoordenadasCorrectas([]);
   };
 
-  const validateWord = () => {
-    const cellsArray = Array.from(selectedCells); // Convertir el Set a un array
-    if (cellsArray.length < 2) {
-      Alert.alert("Incorrecto", "Selecciona al menos dos letras.");
-      return;
-    }
+  const screenWidth = Dimensions.get('window').width;
+  const cellSize = Math.floor((screenWidth - 40) / sopa[0].length);
 
-    // Construir la palabra seleccionada
-    const word = cellsArray
-      .map((key) => {
-        const [row, col] = key.split("-").map(Number);
-        return grid[row][col];
-      })
-      .join("")
-      .toUpperCase(); // Normalizar a mayúsculas
+  const estaSeleccionada = (fila: number, columna: number) =>
+    seleccion.some(sel => sel.fila === fila && sel.columna === columna);
 
-    console.log("Palabra seleccionada:", word); // Depuración
-
-    // Validar la palabra
-    if (WORDS.map((w) => w.toUpperCase()).includes(word)) {
-      if (!foundWords.includes(word)) {
-        setFoundWords((prev) => [...prev, word]);
-        Alert.alert("¡Correcto!", `Has encontrado la palabra: ${word}`);
-      }
-    } else {
-      Alert.alert("Incorrecto", "La palabra no es válida.");
-    }
-
-    setSelectedCells(new Set()); // Reiniciar selección
-  };
-
-  const measureCell = (index: number) => {
-    const ref = cellRefs.current[index];
-    if (!ref) return;
-
-    const nodeHandle = findNodeHandle(ref);
-    if (nodeHandle) {
-      UIManager.measure(nodeHandle, (x, y, width, height, pageX, pageY) => {
-        cellLayouts.current[index] = {
-          x: pageX,
-          y: pageY,
-          width,
-          height,
-        };
-      });
-    }
-  };
+  const esCorrecta = (fila: number, columna: number) =>
+    coordenadasCorrectas.some(coord => coord.fila === fila && coord.columna === columna);
 
   return (
-    <View style={styles.container} {...panResponder.panHandlers}>
-      <Text style={styles.title}>Encuentra las palabras:</Text>
-      <View style={styles.wordList}>
-        {WORDS.map((word, index) => (
-          <Text
-            key={index}
-            style={[
-              styles.word,
-              foundWords.includes(word) && styles.foundWord,
-            ]}>
-            {word}
-          </Text>
+    <ScrollView contentContainerStyle={styles.scroll}>
+      <Text style={styles.titulo}>{niveles[nivelActual].nombre}</Text>
+
+      <View style={styles.grid}>
+        {sopa.map((fila, i) => (
+          <View key={i} style={styles.fila}>
+            {fila.map((letra, j) => {
+              const seleccionada = estaSeleccionada(i, j);
+              const correcta = esCorrecta(i, j);
+              return (
+                <TouchableOpacity
+                  key={j}
+                  onPress={() => manejarSeleccion(i, j)}
+                  disabled={correcta}
+                  style={[
+                    styles.celda,
+                    { width: cellSize, height: cellSize },
+                    seleccionada && styles.seleccionada,
+                    correcta && styles.correcta,
+                  ]}
+                >
+                  <Text style={styles.letra}>{letra}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
         ))}
       </View>
 
-      {/* Mostrar la palabra seleccionada en tiempo real */}
-      <Text style={styles.selectedWord}>
-        Palabra seleccionada:{" "}
-        {Array.from(selectedCells)
-          .map((key) => {
-            const [row, col] = key.split("-").map(Number);
-            return grid[row][col];
-          })
-          .join("")}
-      </Text>
+      <TouchableOpacity
+        style={[
+          styles.boton,
+          seleccion.length < 2 && { backgroundColor: '#ccc' },
+        ]}
+        onPress={comprobarSeleccion}
+        disabled={seleccion.length < 2}
+      >
+        <Text style={styles.botonTexto}>Comprobar selección</Text>
+      </TouchableOpacity>
 
-      {grid.map((row, rowIndex) => (
-        <View key={rowIndex} style={styles.row}>
-          {row.map((letter, colIndex) => {
-            const index = rowIndex * SIZE + colIndex;
-            const key = `${rowIndex}-${colIndex}`;
-            const isSelected = selectedCells.has(key);
-
-            return (
-              <View
-                key={key}
-                ref={(ref) => {
-                  cellRefs.current[index] = ref;
-                  setTimeout(() => measureCell(index), 100);
-                }}
-                style={[styles.cell, isSelected && styles.selectedCell]}>
-                <Text style={styles.letter}>{letter}</Text>
-              </View>
-            );
-          })}
-        </View>
+      <Text style={styles.listaTitulo}>📋 Palabras a buscar:</Text>
+      {palabrasObjetivo.map((palabra, index) => (
+        <Text
+          key={index}
+          style={{
+            color: palabrasEncontradas.includes(palabra) ? 'green' : 'black',
+            fontWeight: palabrasEncontradas.includes(palabra) ? 'bold' : 'normal',
+          }}
+        >
+          {palabra} {palabrasEncontradas.includes(palabra) ? '✓' : ''}
+        </Text>
       ))}
-    </View>
+
+      {palabrasEncontradas.length === palabrasObjetivo.length && nivelActual < niveles.length - 1 && (
+        <View style={styles.completado}>
+          <Text style={styles.nivelCompletado}>Nivel completado</Text>
+          <TouchableOpacity style={styles.button} onPress={siguienteNivel}>
+            <Text style={styles.buttonText}>Siguiente Nivel</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </ScrollView>
   );
-};
+}
+
 const styles = StyleSheet.create({
-  container: {
-    marginTop: 50,
-    alignItems: "center",
+  scroll: {
+    padding: 20,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    flexGrow: 1,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: "bold",
+  titulo: {
+    fontSize: 22,
+    fontWeight: 'bold',
     marginBottom: 10,
+    textAlign: 'center',
   },
-  wordList: {
+  grid: {
     marginBottom: 20,
   },
-  word: {
-    fontSize: 16,
-    color: "#000",
+  fila: {
+    flexDirection: 'row',
   },
-  foundWord: {
-    textDecorationLine: "line-through",
-    color: "#4CAF50",
-  },
-  row: {
-    flexDirection: "row",
-  },
-  cell: {
-    width: 30,
-    height: 30,
+  celda: {
     borderWidth: 1,
-    borderColor: "#ccc",
-    justifyContent: "center",
-    alignItems: "center",
+    borderColor: '#ccc',
+    justifyContent: 'center',
+    alignItems: 'center',
     margin: 1,
-    backgroundColor: "#fff",
   },
-  selectedCell: {
-    backgroundColor: "#81d4fa",
+  seleccionada: {
+    backgroundColor: '#add8e6',
   },
-  letter: {
+  correcta: {
+    backgroundColor: '#a6e3a1',
+  },
+  letra: {
     fontSize: 16,
-    fontWeight: "bold",
+    fontWeight: 'bold',
   },
-  selectedWord: {
+  boton: {
+    backgroundColor: '#007aff',
+    padding: 10,
+    borderRadius: 6,
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+  botonTexto: {
+    color: '#fff',
+    fontWeight: 'bold',
+  },
+  listaTitulo: {
     fontSize: 16,
-    fontWeight: "bold",
-    color: "#FF5722",
-    marginVertical: 10,
+    fontWeight: 'bold',
+    marginBottom: 5,
+  },
+  button: {
+    backgroundColor: '#007aff',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 5,
+    marginTop: 20,
+  },
+  buttonText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  completado: {
+    marginTop: 20,
+    alignItems: 'center',
+  },
+  nivelCompletado: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 10,
   },
 });
-
-export default WordSearchGame;
