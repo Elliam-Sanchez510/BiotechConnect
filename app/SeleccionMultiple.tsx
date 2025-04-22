@@ -3,8 +3,8 @@ import QuestionCard from "@/app/screens/QuestionCard";
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 import { useState, useEffect } from "react";
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import ProgressBar from "./screens/MultipleSelection/ProgressBar";
-import AnswerFeedback from "./screens/MultipleSelection/CorrectAnswer";
+import ProgressBar from "./screens/seleccionMultiple/ProgressBar";
+import AnswerFeedback from "./screens/seleccionMultiple/CorrectAnswer";
 
 const LEVELS = [
   { id: 1, name: "Principiante", color: "#4CAF50" },
@@ -19,7 +19,7 @@ const levelQuestions = [
   questions.slice(20, 30)
 ];
 
-const MultipleSelection = () => {
+const SeleccionMultiple = () => {
   const [currentLevel, setCurrentLevel] = useState<number | null>(null);
   const [unlockedLevels, setUnlockedLevels] = useState<number>(1);
   const [gameState, setGameState] = useState<'level-select' | 'playing' | 'review'>('level-select');
@@ -269,4 +269,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default MultipleSelection;
+export default SeleccionMultiple;

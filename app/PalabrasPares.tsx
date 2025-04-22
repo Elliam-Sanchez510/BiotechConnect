@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { ScrollView, View, StyleSheet } from "react-native";
 import BindInstructions from "@/components/BindInstructions";
-import MatchGame from "@/app/screens/bind/MatchGame";
+import MatchGame from "@/app/screens/palabras_pares/MatchGame";
 
-export function Bind() {
+export function PalabrasPares() {
   const [gameStarted, setGameStarted] = useState(false);
 
   const startGame = () => {
@@ -28,4 +28,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Bind;
+export default PalabrasPares;

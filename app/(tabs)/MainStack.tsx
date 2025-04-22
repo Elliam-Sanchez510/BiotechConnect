@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import WelcomeScreen from "../screens/WelcomeScreen";
 import Games from "../screens/Games";
 import BottomTabs from "./BottomTabs";
-import Bind from "../Bind";
+import PalabrasPares from "../PalabrasPares";
 
 const Stack = createNativeStackNavigator();
 
@@ -16,7 +16,7 @@ const MainStack = () => {
         animation: "slide_from_right",
       }}
 
-     initialRouteName="Welcome">
+      initialRouteName="Welcome">
 
 
       <Stack.Screen
@@ -34,8 +34,8 @@ const MainStack = () => {
         }}
       />
       <Stack.Screen
-        name="Bind"
-        component={Bind}
+        name="PalabrasPares"
+        component={PalabrasPares}
         options={{
           headerShown: false,
         }}

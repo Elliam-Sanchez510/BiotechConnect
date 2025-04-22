@@ -14,32 +14,32 @@ const gameData: Array<{
   title: string;
   description: string;
   icon: JSX.Element;
-  route: "/Bind" | "/MultipleSelection" | "/TrueOrFalse" | "/WordSearch";
+  route: "/PalabrasPares" | "/SeleccionMultiple" | "/FalsoVerdadero" | "/SopaDeLetras";
 }> = [
   {
     title: "Pares de Palabras",
     description: "Responde preguntas y pon a prueba tus conocimientos.",
     icon: <FontAwesome5 name="equals" size={24} color="#4CAF50" />,
-    route: "/Bind",
+    route: "/PalabrasPares",
   },
   {
     title: "Selección Múltiple",
     description: "Responde preguntas y pon a prueba tus conocimientos.",
     icon: <FontAwesome5 name="check-circle" size={24} color="#4CAF50" />,
-    route: "/MultipleSelection",
+    route: "/SeleccionMultiple",
   },
   {
     title: "Falso o Verdadero",
     description: "Descubre mitos y verdades sobre la biología.",
     icon: <Ionicons name="help-circle" size={24} color="#4CAF50" />,
-    route: "/TrueOrFalse",
+    route: "/FalsoVerdadero",
   },
   {
     title: "Sopa de Letras",
     description:
       "Encuentra palabras clave sobre biología en el menor tiempo posible.",
     icon: <FontAwesome5 name="font" size={24} color="#4CAF50" />,
-    route: "/WordSearch",
+    route: "/SopaDeLetras",
   },
 ];
 
