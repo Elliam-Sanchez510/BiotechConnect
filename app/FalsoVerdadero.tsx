@@ -1,4 +1,4 @@
-import Instructions from "@/app/screens/trueOrFalse/Instructions";
+import Instructions from "@/app/screens/falsoVerdadero/Instructions";
 import React, { useState } from "react";
 import {
   View,
